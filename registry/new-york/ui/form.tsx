@@ -25,7 +25,7 @@ type FormFieldContextValue<
   name: TName
 }
 
-const FormFieldContext = React.createContext<FormFieldContextValue>({} as FormFieldContextValue)
+const FormFieldContext = React.createContext<FormFieldContextValue | null>(null)
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -44,12 +44,13 @@ const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
   const { getFieldState } = useFormContext()
-  const formState = useFormState({ name: fieldContext.name })
-  const fieldState = getFieldState(fieldContext.name, formState)
 
   if (!fieldContext) {
     throw new Error('useFormField should be used within <FormField>')
   }
+
+  const formState = useFormState({ name: fieldContext.name })
+  const fieldState = getFieldState(fieldContext.name, formState)
 
   const { id } = itemContext
 
@@ -69,7 +70,7 @@ type FormItemContextValue = {
 
 const FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue)
 
-export interface FormItemProps extends React.ComponentProps<'div'> {}
+export type FormItemProps = React.ComponentProps<'div'>
 
 function FormItem({ className, ...props }: FormItemProps) {
   const id = React.useId()
@@ -81,7 +82,7 @@ function FormItem({ className, ...props }: FormItemProps) {
   )
 }
 
-export interface FormLabelProps extends React.ComponentProps<typeof LabelPrimitive.Root> {}
+export type FormLabelProps = React.ComponentProps<typeof LabelPrimitive.Root>
 
 function FormLabel({ className, ...props }: FormLabelProps) {
   const { error, formItemId } = useFormField()
@@ -97,7 +98,7 @@ function FormLabel({ className, ...props }: FormLabelProps) {
   )
 }
 
-export interface FormControlProps extends React.ComponentProps<typeof Slot> {}
+export type FormControlProps = React.ComponentProps<typeof Slot>
 
 function FormControl({ ...props }: FormControlProps) {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
@@ -113,7 +114,7 @@ function FormControl({ ...props }: FormControlProps) {
   )
 }
 
-export interface FormDescriptionProps extends React.ComponentProps<'p'> {}
+export type FormDescriptionProps = React.ComponentProps<'p'>
 
 function FormDescription({ className, ...props }: FormDescriptionProps) {
   const { formDescriptionId } = useFormField()
@@ -128,7 +129,7 @@ function FormDescription({ className, ...props }: FormDescriptionProps) {
   )
 }
 
-export interface FormMessageProps extends React.ComponentProps<'p'> {}
+export type FormMessageProps = React.ComponentProps<'p'>
 
 function FormMessage({ className, ...props }: FormMessageProps) {
   const { error, formMessageId } = useFormField()

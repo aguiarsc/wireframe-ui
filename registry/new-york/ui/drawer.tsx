@@ -22,25 +22,25 @@ function Drawer(props: DrawerProps) {
  * Props for the DrawerTrigger component.
  * Button that opens the drawer.
  */
-export interface DrawerTriggerProps extends React.ComponentProps<typeof DrawerPrimitive.Trigger> {}
+export type DrawerTriggerProps = React.ComponentProps<typeof DrawerPrimitive.Trigger>
 
 function DrawerTrigger({ ...props }: DrawerTriggerProps) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
-export interface DrawerPortalProps extends React.ComponentProps<typeof DrawerPrimitive.Portal> {}
+export type DrawerPortalProps = React.ComponentProps<typeof DrawerPrimitive.Portal>
 
 function DrawerPortal({ ...props }: DrawerPortalProps) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
 }
 
-export interface DrawerCloseProps extends React.ComponentProps<typeof DrawerPrimitive.Close> {}
+export type DrawerCloseProps = React.ComponentProps<typeof DrawerPrimitive.Close>
 
 function DrawerClose({ ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
-export interface DrawerOverlayProps extends React.ComponentProps<typeof DrawerPrimitive.Overlay> {}
+export type DrawerOverlayProps = React.ComponentProps<typeof DrawerPrimitive.Overlay>
 
 function DrawerOverlay({ className, ...props }: DrawerOverlayProps) {
   return (
@@ -59,7 +59,7 @@ function DrawerOverlay({ className, ...props }: DrawerOverlayProps) {
  * Props for the DrawerContent component.
  * Container for the drawer's content with directional support.
  */
-export interface DrawerContentProps extends React.ComponentProps<typeof DrawerPrimitive.Content> {}
+export type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content>
 
 function DrawerContent({ className, children, ...props }: DrawerContentProps) {
   return (
@@ -88,7 +88,7 @@ function DrawerContent({ className, children, ...props }: DrawerContentProps) {
  * Props for the DrawerHeader component.
  * Container for drawer title and description.
  */
-export interface DrawerHeaderProps extends React.ComponentProps<'div'> {}
+export type DrawerHeaderProps = React.ComponentProps<'div'>
 
 function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
   return (
@@ -107,7 +107,7 @@ function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
  * Props for the DrawerFooter component.
  * Container for drawer action buttons.
  */
-export interface DrawerFooterProps extends React.ComponentProps<'div'> {}
+export type DrawerFooterProps = React.ComponentProps<'div'>
 
 function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
@@ -123,7 +123,7 @@ function DrawerFooter({ className, ...props }: DrawerFooterProps) {
  * Props for the DrawerTitle component.
  * Accessible title for the drawer.
  */
-export interface DrawerTitleProps extends React.ComponentProps<typeof DrawerPrimitive.Title> {}
+export type DrawerTitleProps = React.ComponentProps<typeof DrawerPrimitive.Title>
 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
@@ -139,8 +139,7 @@ function DrawerTitle({ className, ...props }: DrawerTitleProps) {
  * Props for the DrawerDescription component.
  * Accessible description for the drawer.
  */
-export interface DrawerDescriptionProps
-  extends React.ComponentProps<typeof DrawerPrimitive.Description> {}
+export type DrawerDescriptionProps = React.ComponentProps<typeof DrawerPrimitive.Description>
 
 function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (

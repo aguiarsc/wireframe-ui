@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { SiteNav } from '@/components/site-nav'
 import { BlockPreview } from '@/components/block-preview'
 import { ContactForm } from '@/registry/new-york/blocks/contact-form'
@@ -9,6 +10,15 @@ import { ProductGrid } from '@/registry/new-york/blocks/product-grid'
 import { ProfilePage } from '@/registry/new-york/blocks/profile-page'
 import { RegisterForm } from '@/registry/new-york/blocks/register-form'
 import { SettingsPage } from '@/registry/new-york/blocks/settings-page'
+
+export const metadata: Metadata = {
+  title: 'Blocks',
+  description:
+    '9 pre-built wireframe blocks — Hero, Login, Register, Contact, Dashboard, Pricing, Product Grid, Profile, and Settings — ready to install via CLI.',
+  alternates: {
+    canonical: '/blocks',
+  },
+}
 
 export default function ShowcasePage() {
   return (
@@ -29,8 +39,7 @@ export default function ShowcasePage() {
             name="hero-section"
             title="Hero Section"
             description="Landing page hero with badge, heading, CTA buttons, and feature list"
-            installCommand="hero-section"
-            components={['button', 'text', 'heading', 'badge', 'media', 'stack', 'icons']}
+            components={['button', 'text', 'heading', 'badge', 'media', 'stack']}
           >
             <HeroSection />
           </BlockPreview>
@@ -39,17 +48,7 @@ export default function ShowcasePage() {
             name="login-form"
             title="Login Form"
             description="Authentication form with email/password inputs and social login options"
-            installCommand="login-form"
-            components={[
-              'button',
-              'card',
-              'input',
-              'label',
-              'text',
-              'separator',
-              'checkbox',
-              'icons',
-            ]}
+            components={['button', 'card', 'input', 'label', 'text', 'separator', 'checkbox']}
           >
             <LoginForm />
           </BlockPreview>
@@ -58,8 +57,7 @@ export default function ShowcasePage() {
             name="register-form"
             title="Register Form"
             description="Multi-step registration with tabs for personal and account information"
-            installCommand="register-form"
-            components={['button', 'card', 'input', 'label', 'text', 'checkbox', 'tabs', 'icons']}
+            components={['button', 'card', 'input', 'label', 'text', 'checkbox', 'tabs']}
           >
             <RegisterForm />
           </BlockPreview>
@@ -68,8 +66,7 @@ export default function ShowcasePage() {
             name="contact-form"
             title="Contact Form"
             description="Professional contact form with name, email, subject, and message fields"
-            installCommand="contact-form"
-            components={['button', 'card', 'input', 'label', 'text', 'textarea', 'select', 'icons']}
+            components={['button', 'card', 'input', 'label', 'text', 'textarea', 'select']}
           >
             <ContactForm />
           </BlockPreview>
@@ -78,8 +75,7 @@ export default function ShowcasePage() {
             name="dashboard"
             title="Dashboard"
             description="Admin dashboard with stat cards, charts, recent activity, and data table"
-            installCommand="dashboard"
-            components={['card', 'text', 'chart', 'badge', 'table', 'avatar', 'icons']}
+            components={['card', 'text', 'chart', 'badge', 'table', 'avatar']}
           >
             <Dashboard />
           </BlockPreview>
@@ -88,8 +84,7 @@ export default function ShowcasePage() {
             name="pricing"
             title="Pricing"
             description="Three-tier pricing cards with features and highlighted popular plan"
-            installCommand="pricing"
-            components={['button', 'card', 'text', 'badge', 'separator', 'heading', 'icons']}
+            components={['button', 'card', 'text', 'badge', 'separator', 'heading']}
           >
             <Pricing />
           </BlockPreview>
@@ -98,18 +93,7 @@ export default function ShowcasePage() {
             name="product-grid"
             title="Product Grid"
             description="E-commerce product listing with search, filters, and product cards"
-            installCommand="product-grid"
-            components={[
-              'card',
-              'text',
-              'badge',
-              'button',
-              'media',
-              'heading',
-              'select',
-              'input',
-              'icons',
-            ]}
+            components={['card', 'text', 'badge', 'button', 'media', 'heading', 'select', 'input']}
           >
             <ProductGrid />
           </BlockPreview>
@@ -118,7 +102,6 @@ export default function ShowcasePage() {
             name="profile-page"
             title="Profile Page"
             description="User profile with avatar, bio, stats, and tabbed content"
-            installCommand="profile-page"
             components={[
               'card',
               'text',
@@ -129,7 +112,6 @@ export default function ShowcasePage() {
               'tabs',
               'media',
               'item',
-              'icons',
             ]}
           >
             <ProfilePage />
@@ -139,7 +121,6 @@ export default function ShowcasePage() {
             name="settings-page"
             title="Settings Page"
             description="Multi-tab settings interface for profile, account, and notifications"
-            installCommand="settings-page"
             components={[
               'button',
               'card',
@@ -152,7 +133,6 @@ export default function ShowcasePage() {
               'avatar',
               'textarea',
               'select',
-              'icons',
             ]}
           >
             <SettingsPage />

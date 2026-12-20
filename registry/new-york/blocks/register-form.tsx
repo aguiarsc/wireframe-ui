@@ -28,82 +28,97 @@ export function RegisterForm() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="personal" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="personal">
-                <Text width="xs" />
-              </TabsTrigger>
-              <TabsTrigger value="account">
-                <Text width="xs" />
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="personal" className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="firstname">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <Tabs defaultValue="personal" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="personal" aria-label="Personal information">
                   <Text width="xs" />
-                </Label>
-                <Input
-                  id="firstname"
-                  variant="wireframe"
-                  skeletonIcon={<UserIcon className="text-muted-foreground" />}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="lastname">
+                </TabsTrigger>
+                <TabsTrigger value="account" aria-label="Account credentials">
                   <Text width="xs" />
-                </Label>
-                <Input
-                  id="lastname"
-                  variant="wireframe"
-                  skeletonIcon={<UserIcon className="text-muted-foreground" />}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email-reg">
-                  <Text width="xs" />
-                </Label>
-                <Input
-                  id="email-reg"
-                  variant="wireframe"
-                  skeletonIcon={<EnvelopeIcon className="text-muted-foreground" />}
-                />
-              </div>
-            </TabsContent>
-            <TabsContent value="account" className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password-reg">
-                  <Text width="xs" />
-                </Label>
-                <Input
-                  id="password-reg"
-                  variant="wireframe"
-                  skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirm-password">
-                  <Text width="sm" />
-                </Label>
-                <Input
-                  id="confirm-password"
-                  variant="wireframe"
-                  skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
-                />
-              </div>
-              <div className="flex items-start space-x-2">
-                <Checkbox id="terms" />
-                <Label htmlFor="terms" className="cursor-pointer leading-none">
-                  <div className="space-y-1">
-                    <Text width="full" size="sm" />
-                    <Text width="lg" size="xs" color="muted" />
-                  </div>
-                </Label>
-              </div>
-            </TabsContent>
-          </Tabs>
-          <Button className="mt-6 w-full">
-            <Text width="sm" />
-          </Button>
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="personal" className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="register-firstname">
+                    <Text width="xs" />
+                  </Label>
+                  <Input
+                    id="register-firstname"
+                    variant="wireframe"
+                    skeletonIcon={
+                      <UserIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="register-lastname">
+                    <Text width="xs" />
+                  </Label>
+                  <Input
+                    id="register-lastname"
+                    variant="wireframe"
+                    skeletonIcon={
+                      <UserIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="register-email">
+                    <Text width="xs" />
+                  </Label>
+                  <Input
+                    id="register-email"
+                    type="email"
+                    variant="wireframe"
+                    skeletonIcon={
+                      <EnvelopeIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
+                  />
+                </div>
+              </TabsContent>
+              <TabsContent value="account" className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="register-password">
+                    <Text width="xs" />
+                  </Label>
+                  <Input
+                    id="register-password"
+                    type="password"
+                    variant="wireframe"
+                    skeletonIcon={
+                      <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="register-confirm-password">
+                    <Text width="sm" />
+                  </Label>
+                  <Input
+                    id="register-confirm-password"
+                    type="password"
+                    variant="wireframe"
+                    skeletonIcon={
+                      <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
+                  />
+                </div>
+                <div className="flex items-start space-x-2">
+                  <Checkbox id="register-terms" />
+                  <Label htmlFor="register-terms" className="cursor-pointer leading-none">
+                    <span className="flex flex-col gap-1">
+                      <Text width="full" size="sm" />
+                      <Text width="lg" size="xs" color="muted" />
+                    </span>
+                  </Label>
+                </div>
+              </TabsContent>
+            </Tabs>
+            <Button type="submit" className="mt-6 w-full">
+              <Text width="sm" />
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>

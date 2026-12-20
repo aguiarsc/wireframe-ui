@@ -10,30 +10,19 @@ interface ComponentGridProps {
   children: React.ReactNode
 }
 
-export function ComponentGrid({ components, children }: ComponentGridProps) {
+function ComponentGridInner({ components, children }: ComponentGridProps) {
   const { query, setQuery, filteredComponents, hasResults } = useComponentSearch(components)
   const visibleComponents = React.useMemo(
     () => new Set(filteredComponents.map((c) => c.name)),
     [filteredComponents]
   )
 
-  const childrenArray = React.Children.toArray(children)
-  const filteredChildren = childrenArray.filter((child) => {
+  const filteredChildren = React.Children.toArray(children).filter((child) => {
     if (React.isValidElement(child)) {
       const props = child.props as { name?: string }
       return props.name && visibleComponents.has(props.name)
     }
     return false
-  })
-
-  const enhancedChildren = filteredChildren.map((child) => {
-    if (React.isValidElement(child)) {
-      return React.cloneElement(child as React.ReactElement<Record<string, unknown>>, {
-        ...(child.props as object),
-        searchQuery: query,
-      })
-    }
-    return child
   })
 
   return (
@@ -64,10 +53,18 @@ export function ComponentGrid({ components, children }: ComponentGridProps) {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 *:min-w-0 md:grid-cols-2 lg:grid-cols-3">
-            {enhancedChildren}
+            {filteredChildren}
           </div>
         )}
       </section>
     </>
+  )
+}
+
+export function ComponentGrid({ components, children }: ComponentGridProps) {
+  return (
+    <React.Suspense fallback={<div>Loading...</div>}>
+      <ComponentGridInner components={components}>{children}</ComponentGridInner>
+    </React.Suspense>
   )
 }

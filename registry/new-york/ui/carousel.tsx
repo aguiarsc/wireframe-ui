@@ -41,7 +41,7 @@ function useCarousel() {
   return context
 }
 
-export interface CarouselComponentProps extends React.ComponentProps<'div'>, CarouselProps {}
+export type CarouselComponentProps = React.ComponentProps<'div'> & CarouselProps
 
 function Carousel({
   orientation = 'horizontal',
@@ -78,15 +78,17 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'ArrowLeft') {
+      const prevKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft'
+      const nextKey = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight'
+      if (event.key === prevKey) {
         event.preventDefault()
         scrollPrev()
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === nextKey) {
         event.preventDefault()
         scrollNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [orientation, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -96,11 +98,13 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
+    const frame = requestAnimationFrame(() => onSelect(api))
     api.on('reInit', onSelect)
     api.on('select', onSelect)
 
     return () => {
+      cancelAnimationFrame(frame)
+      api?.off('reInit', onSelect)
       api?.off('select', onSelect)
     }
   }, [api, onSelect])
@@ -132,7 +136,7 @@ function Carousel({
   )
 }
 
-export interface CarouselContentProps extends React.ComponentProps<'div'> {}
+export type CarouselContentProps = React.ComponentProps<'div'>
 
 function CarouselContent({ className, ...props }: CarouselContentProps) {
   const { carouselRef, orientation } = useCarousel()
@@ -147,7 +151,7 @@ function CarouselContent({ className, ...props }: CarouselContentProps) {
   )
 }
 
-export interface CarouselItemProps extends React.ComponentProps<'div'> {}
+export type CarouselItemProps = React.ComponentProps<'div'>
 
 function CarouselItem({ className, ...props }: CarouselItemProps) {
   const { orientation } = useCarousel()
@@ -167,7 +171,7 @@ function CarouselItem({ className, ...props }: CarouselItemProps) {
   )
 }
 
-export interface CarouselPreviousProps extends React.ComponentProps<typeof Button> {}
+export type CarouselPreviousProps = React.ComponentProps<typeof Button>
 
 function CarouselPrevious({
   className,
@@ -193,13 +197,13 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeftIcon />
+      <ArrowLeftIcon aria-hidden="true" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
 }
 
-export interface CarouselNextProps extends React.ComponentProps<typeof Button> {}
+export type CarouselNextProps = React.ComponentProps<typeof Button>
 
 function CarouselNext({
   className,
@@ -225,7 +229,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRightIcon />
+      <ArrowRightIcon aria-hidden="true" />
       <span className="sr-only">Next slide</span>
     </Button>
   )

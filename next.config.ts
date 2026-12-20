@@ -1,11 +1,9 @@
 import type { NextConfig } from 'next'
+import createBundleAnalyzer from '@next/bundle-analyzer'
 
-const nextConfig: NextConfig = {
-  /* config options here */
-}
+const nextConfig: NextConfig = {/* config options here */}
 
-// Bundle analyzer configuration
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
+const withBundleAnalyzer = createBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 })
 

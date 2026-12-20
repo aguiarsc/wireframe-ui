@@ -38,7 +38,7 @@ function Tabs({ className, ...props }: TabsProps) {
  * Props for the TabsList component.
  * Container for tab triggers.
  */
-export interface TabsListProps extends React.ComponentProps<typeof TabsPrimitive.List> {}
+export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>
 
 function TabsList({ className, ...props }: TabsListProps) {
   return (
@@ -92,7 +92,10 @@ function TabsContent({ className, ...props }: TabsContentProps) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn('flex-1 outline-none', className)}
+      className={cn(
+        'focus-visible:ring-ring/50 flex-1 rounded-md outline-hidden focus-visible:ring-[3px]',
+        className
+      )}
       {...props}
     />
   )

@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import { useMemo } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -8,7 +9,7 @@ import { Label } from '@/registry/new-york/ui/label'
 import { Separator } from '@/registry/new-york/ui/separator'
 import { Text } from '@/registry/new-york/ui/text'
 
-export interface FieldSetProps extends React.ComponentProps<'fieldset'> {}
+export type FieldSetProps = React.ComponentProps<'fieldset'>
 
 function FieldSet({ className, ...props }: FieldSetProps) {
   return (
@@ -44,7 +45,7 @@ function FieldLegend({ className, variant = 'legend', ...props }: FieldLegendPro
   )
 }
 
-export interface FieldGroupProps extends React.ComponentProps<'div'> {}
+export type FieldGroupProps = React.ComponentProps<'div'>
 
 function FieldGroup({ className, ...props }: FieldGroupProps) {
   return (
@@ -80,9 +81,7 @@ const fieldVariants = cva('group/field flex w-full gap-3 data-[invalid=true]:tex
   },
 })
 
-export interface FieldProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof fieldVariants> {}
+export type FieldProps = React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>
 
 function Field({ className, orientation = 'vertical', ...props }: FieldProps) {
   return (
@@ -96,7 +95,7 @@ function Field({ className, orientation = 'vertical', ...props }: FieldProps) {
   )
 }
 
-export interface FieldContentProps extends React.ComponentProps<'div'> {}
+export type FieldContentProps = React.ComponentProps<'div'>
 
 function FieldContent({ className, ...props }: FieldContentProps) {
   return (
@@ -108,7 +107,7 @@ function FieldContent({ className, ...props }: FieldContentProps) {
   )
 }
 
-export interface FieldLabelProps extends React.ComponentProps<typeof Label> {}
+export type FieldLabelProps = React.ComponentProps<typeof Label>
 
 function FieldLabel({ className, ...props }: FieldLabelProps) {
   return (
@@ -125,7 +124,7 @@ function FieldLabel({ className, ...props }: FieldLabelProps) {
   )
 }
 
-export interface FieldTitleProps extends React.ComponentProps<'div'> {}
+export type FieldTitleProps = React.ComponentProps<'div'>
 
 function FieldTitle({ className, ...props }: FieldTitleProps) {
   return (
@@ -140,7 +139,7 @@ function FieldTitle({ className, ...props }: FieldTitleProps) {
   )
 }
 
-export interface FieldDescriptionProps extends React.ComponentProps<'p'> {}
+export type FieldDescriptionProps = React.ComponentProps<'p'>
 
 function FieldDescription({ className, ...props }: FieldDescriptionProps) {
   return (
@@ -201,13 +200,15 @@ function FieldError({ className, children, errors, ...props }: FieldErrorProps) 
 
     const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()]
 
-    if (uniqueErrors?.length == 1) {
+    if (uniqueErrors.length === 1) {
       return uniqueErrors[0]?.message
     }
 
     return (
       <ul className="ml-4 flex list-disc flex-col gap-1">
-        {uniqueErrors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
+        {uniqueErrors.map((error) =>
+          error?.message ? <li key={error.message}>{error.message}</li> : null
+        )}
       </ul>
     )
   }, [children, errors])

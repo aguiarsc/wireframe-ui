@@ -1,5 +1,3 @@
-'use client'
-
 import * as React from 'react'
 
 import { cn } from '@/lib/utils'
@@ -9,11 +7,11 @@ import { Text } from '@/registry/new-york/ui/text'
  * Props for the Table component.
  * A data table component with wireframe helpers for headers and cells.
  */
-export interface TableProps extends React.ComponentProps<'table'> {}
+export type TableProps = React.ComponentProps<'table'>
 
 function Table({ className, ...props }: TableProps) {
   return (
-    <div data-slot="table-container" className="scrollbar-hide relative w-full overflow-x-auto">
+    <div data-slot="table-container" className="relative w-full overflow-x-auto">
       <table
         data-slot="table"
         className={cn('w-full caption-bottom text-sm', className)}
@@ -27,7 +25,7 @@ function Table({ className, ...props }: TableProps) {
  * Props for the TableHeader component.
  * Container for table header rows.
  */
-export interface TableHeaderProps extends React.ComponentProps<'thead'> {}
+export type TableHeaderProps = React.ComponentProps<'thead'>
 
 function TableHeader({ className, ...props }: TableHeaderProps) {
   return <thead data-slot="table-header" className={cn('[&_tr]:border-b', className)} {...props} />
@@ -37,7 +35,7 @@ function TableHeader({ className, ...props }: TableHeaderProps) {
  * Props for the TableBody component.
  * Container for table body rows.
  */
-export interface TableBodyProps extends React.ComponentProps<'tbody'> {}
+export type TableBodyProps = React.ComponentProps<'tbody'>
 
 function TableBody({ className, ...props }: TableBodyProps) {
   return (
@@ -53,7 +51,7 @@ function TableBody({ className, ...props }: TableBodyProps) {
  * Props for the TableFooter component.
  * Container for table footer rows.
  */
-export interface TableFooterProps extends React.ComponentProps<'tfoot'> {}
+export type TableFooterProps = React.ComponentProps<'tfoot'>
 
 function TableFooter({ className, ...props }: TableFooterProps) {
   return (
@@ -69,7 +67,7 @@ function TableFooter({ className, ...props }: TableFooterProps) {
  * Props for the TableRow component.
  * A table row with hover and selection states.
  */
-export interface TableRowProps extends React.ComponentProps<'tr'> {}
+export type TableRowProps = React.ComponentProps<'tr'>
 
 function TableRow({ className, ...props }: TableRowProps) {
   return (
@@ -88,7 +86,7 @@ function TableRow({ className, ...props }: TableRowProps) {
  * Props for the TableHead component.
  * A table header cell.
  */
-export interface TableHeadProps extends React.ComponentProps<'th'> {}
+export type TableHeadProps = React.ComponentProps<'th'>
 
 function TableHead({ className, ...props }: TableHeadProps) {
   return (
@@ -107,7 +105,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
  * Props for the TableCell component.
  * A table data cell.
  */
-export interface TableCellProps extends React.ComponentProps<'td'> {}
+export type TableCellProps = React.ComponentProps<'td'>
 
 function TableCell({ className, ...props }: TableCellProps) {
   return (
@@ -126,7 +124,7 @@ function TableCell({ className, ...props }: TableCellProps) {
  * Props for the TableCaption component.
  * A caption for the table.
  */
-export interface TableCaptionProps extends React.ComponentProps<'caption'> {}
+export type TableCaptionProps = React.ComponentProps<'caption'>
 
 function TableCaption({ className, ...props }: TableCaptionProps) {
   return (

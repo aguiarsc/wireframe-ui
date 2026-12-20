@@ -48,22 +48,30 @@ function Textarea({
   variant = 'default',
   skeletonMaxLength = DEFAULT_SKELETON_MAX_LENGTH,
   skeletonLines = DEFAULT_SKELETON_LINES,
+  value: controlledValue,
+  defaultValue,
+  onChange,
+  onFocus,
+  onBlur,
+  maxLength,
   ...props
 }: TextareaProps) {
-  const [value, setValue] = React.useState('')
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(
+    defaultValue !== undefined ? String(defaultValue) : ''
+  )
   const [isFocused, setIsFocused] = React.useState(false)
 
+  const isControlled = controlledValue !== undefined
+  const currentValue = isControlled ? String(controlledValue) : uncontrolledValue
   const isSkeletonMode = variant === 'wireframe'
 
-  // Calculate how many lines to show based on character count
   const getVisibleLines = () => {
-    if (value.length === 0) return skeletonLines
-    return Math.min(Math.ceil(value.length / CHARS_PER_LINE), skeletonLines)
+    if (currentValue.length === 0) return skeletonLines
+    return Math.min(Math.ceil(currentValue.length / CHARS_PER_LINE), skeletonLines)
   }
 
-  // Calculate width for the last line
   const getLastLineWidth = () => {
-    const remainder = value.length % CHARS_PER_LINE
+    const remainder = currentValue.length % CHARS_PER_LINE
     if (remainder === 0) return 'w-full'
     if (remainder < LAST_LINE_WIDTH_THRESHOLD_SMALL) return 'w-16'
     if (remainder < LAST_LINE_WIDTH_THRESHOLD_MEDIUM) return 'w-32'
@@ -71,8 +79,11 @@ function Textarea({
     return 'w-64'
   }
 
-  const showSkeleton = isSkeletonMode && !isFocused && value.length === 0
-  const showTypingSkeleton = isSkeletonMode && value.length > 0 && value.length <= skeletonMaxLength
+  const effectiveMaxLength = maxLength ?? skeletonMaxLength
+  const showSkeleton = isSkeletonMode && !isFocused && currentValue.length === 0
+  const showFocusedEmpty = isSkeletonMode && isFocused && currentValue.length === 0
+  const showTypingSkeleton =
+    isSkeletonMode && currentValue.length > 0 && currentValue.length <= effectiveMaxLength
 
   if (isSkeletonMode) {
     return (
@@ -80,22 +91,34 @@ function Textarea({
         <textarea
           data-slot="textarea"
           className={cn(
-            'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+            'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs outline-hidden transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
             'resize-none text-transparent caret-transparent',
             className
           )}
-          value={value}
+          {...props}
+          value={currentValue}
+          maxLength={effectiveMaxLength}
           onChange={(e) => {
-            if (e.target.value.length <= skeletonMaxLength) {
-              setValue(e.target.value)
+            if (e.target.value.length <= effectiveMaxLength) {
+              if (!isControlled) {
+                setUncontrolledValue(e.target.value)
+              }
+              onChange?.(e)
             }
           }}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          maxLength={skeletonMaxLength}
-          {...props}
+          onFocus={(e) => {
+            setIsFocused(true)
+            onFocus?.(e)
+          }}
+          onBlur={(e) => {
+            setIsFocused(false)
+            onBlur?.(e)
+          }}
         />
-        <div className="pointer-events-none absolute inset-0 flex flex-col gap-2 p-3">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex flex-col gap-2 p-3"
+        >
           {showSkeleton &&
             Array.from({ length: skeletonLines }).map((_, i) => (
               <span
@@ -103,6 +126,9 @@ function Textarea({
                 className={cn('wireframe-line h-3.5', i === skeletonLines - 1 ? 'w-3/4' : 'w-full')}
               />
             ))}
+          {showFocusedEmpty && (
+            <span className="bg-muted-foreground/50 h-4 w-0.5 animate-pulse motion-reduce:animate-none" />
+          )}
           {showTypingSkeleton &&
             Array.from({ length: getVisibleLines() }).map((_, i) => (
               <span
@@ -122,9 +148,15 @@ function Textarea({
     <textarea
       data-slot="textarea"
       className={cn(
-        'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+        'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs outline-hidden transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
         className
       )}
+      value={controlledValue}
+      defaultValue={defaultValue}
+      onChange={onChange}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      maxLength={maxLength}
       {...props}
     />
   )

@@ -9,7 +9,7 @@
       "title": "Accordion",
       "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
       "dependencies": ["@radix-ui/react-accordion", "@heroicons/react"],
-      "registryDependencies": ["text"],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/new-york/ui/accordion.tsx",
@@ -23,7 +23,7 @@
       "title": "Alert",
       "description": "Displays a callout for user attention with optional icon and variant styles.",
       "dependencies": ["class-variance-authority", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["text"],
       "files": [
         {
           "path": "registry/new-york/ui/alert.tsx",
@@ -51,7 +51,7 @@
       "title": "Badge",
       "description": "Displays a badge or a component that looks like a badge with multiple variants.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["text"],
       "files": [
         {
           "path": "registry/new-york/ui/badge.tsx",
@@ -121,7 +121,7 @@
       "title": "Collapsible",
       "description": "An interactive component which expands/collapses a panel.",
       "dependencies": ["@radix-ui/react-collapsible", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/collapsible.tsx",
@@ -135,7 +135,7 @@
       "title": "Dialog",
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
       "dependencies": ["@radix-ui/react-dialog", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/dialog.tsx",
@@ -149,7 +149,7 @@
       "title": "Drawer",
       "description": "A panel that slides out from the edge of the screen with support for multiple directions.",
       "dependencies": ["vaul", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/drawer.tsx",
@@ -163,7 +163,7 @@
       "title": "Hover Card",
       "description": "For sighted users to preview content available behind a link.",
       "dependencies": ["@radix-ui/react-hover-card", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/hover-card.tsx",
@@ -177,7 +177,7 @@
       "title": "Input",
       "description": "A text input field with support for various types and validation states.",
       "dependencies": ["@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["wireframe"],
       "files": [
         {
           "path": "registry/new-york/ui/input.tsx",
@@ -233,7 +233,7 @@
       "title": "Menubar",
       "description": "A visually persistent menu common in desktop applications with nested menus and items.",
       "dependencies": ["@radix-ui/react-menubar", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["text"],
       "files": [
         {
           "path": "registry/new-york/ui/menubar.tsx",
@@ -317,7 +317,7 @@
       "title": "Sonner",
       "description": "An opinionated toast component for React with beautiful animations and icons.",
       "dependencies": ["sonner", "next-themes", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/sonner.tsx",
@@ -359,7 +359,7 @@
       "title": "Textarea",
       "description": "A multi-line text input field with auto-resizing support.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": ["wireframe"],
       "files": [
         {
           "path": "registry/new-york/ui/textarea.tsx",
@@ -387,7 +387,7 @@
       "title": "Tooltip",
       "description": "A popup that displays information related to an element when focused or hovered.",
       "dependencies": ["@radix-ui/react-tooltip", "@heroicons/react"],
-      "registryDependencies": [],
+      "registryDependencies": ["button", "text"],
       "files": [
         {
           "path": "registry/new-york/ui/tooltip.tsx",
@@ -414,7 +414,7 @@
       "type": "registry:lib",
       "title": "Wireframe Types",
       "description": "TypeScript type definitions for wireframe components.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
@@ -434,6 +434,20 @@
         {
           "path": "registry/new-york/lib/wireframe-utils.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile Hook",
+      "description": "Responsive viewport hook for detecting mobile breakpoints.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "hooks/use-mobile.tsx",
+          "type": "registry:hook"
         }
       ]
     },
@@ -471,7 +485,7 @@
       "title": "ListGroup",
       "description": "A composition component that renders list items with Text placeholders for wireframe prototyping.",
       "dependencies": [],
-      "registryDependencies": ["text"],
+      "registryDependencies": ["text", "wireframe-types"],
       "files": [
         {
           "path": "registry/new-york/ui/list-group.tsx",
@@ -499,7 +513,7 @@
       "title": "Section",
       "description": "A composition component with preset variants for common layout patterns (hero, content-two-column, feature-grid).",
       "dependencies": [],
-      "registryDependencies": ["text", "paragraph", "heading"],
+      "registryDependencies": ["paragraph", "heading", "wireframe"],
       "files": [
         {
           "path": "registry/new-york/ui/section.tsx",
@@ -550,7 +564,7 @@
       ]
     },
     {
-      "name": "file",
+      "name": "field",
       "type": "registry:ui",
       "title": "Field Components",
       "description": "Form field components with wireframe helpers for labels and descriptions.",
@@ -558,7 +572,7 @@
       "registryDependencies": ["label", "separator", "text"],
       "files": [
         {
-          "path": "registry/new-york/ui/file.tsx",
+          "path": "registry/new-york/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -639,7 +653,15 @@
       "title": "Sidebar",
       "description": "A collapsible sidebar component with wireframe helpers for menu items and labels.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "@heroicons/react"],
-      "registryDependencies": ["button", "input", "separator", "sheet", "text", "tooltip"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "separator",
+        "sheet",
+        "text",
+        "tooltip",
+        "use-mobile"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/sidebar.tsx",
@@ -653,7 +675,7 @@
       "title": "Chart",
       "description": "Chart components built on recharts with wireframe placeholder helper.",
       "dependencies": ["recharts"],
-      "registryDependencies": ["text"],
+      "registryDependencies": ["wireframe"],
       "files": [
         {
           "path": "registry/new-york/ui/chart.tsx",

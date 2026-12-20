@@ -45,7 +45,7 @@ function Select({ ...props }: SelectProps) {
  * Props for the SelectGroup component.
  * Groups related select items together.
  */
-export interface SelectGroupProps extends React.ComponentProps<typeof SelectPrimitive.Group> {}
+export type SelectGroupProps = React.ComponentProps<typeof SelectPrimitive.Group>
 
 function SelectGroup({ ...props }: SelectGroupProps) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
@@ -84,14 +84,14 @@ function SelectTrigger({ className, size = 'default', children, ...props }: Sele
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "border-input data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "border-input data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs outline-hidden transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="opacity-50" />
+        <ChevronDownIcon aria-hidden="true" className="size-4 opacity-50" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -155,7 +155,7 @@ function SelectContent({
  * Props for the SelectLabel component.
  * Label for a group of select items.
  */
-export interface SelectLabelProps extends React.ComponentProps<typeof SelectPrimitive.Label> {}
+export type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>
 
 function SelectLabel({ className, ...props }: SelectLabelProps) {
   return (
@@ -195,7 +195,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
     >
       <span className="absolute right-2 flex size-3.5 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon />
+          <CheckIcon aria-hidden="true" className="size-4" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -207,8 +207,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
  * Props for the SelectSeparator component.
  * Visual separator between select items.
  */
-export interface SelectSeparatorProps
-  extends React.ComponentProps<typeof SelectPrimitive.Separator> {}
+export type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>
 
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
@@ -220,8 +219,7 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   )
 }
 
-export interface SelectScrollUpButtonProps
-  extends React.ComponentProps<typeof SelectPrimitive.ScrollUpButton> {}
+export type SelectScrollUpButtonProps = React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>
 
 function SelectScrollUpButton({ className, ...props }: SelectScrollUpButtonProps) {
   return (
@@ -230,13 +228,14 @@ function SelectScrollUpButton({ className, ...props }: SelectScrollUpButtonProps
       className={cn('flex cursor-default items-center justify-center py-1', className)}
       {...props}
     >
-      <ChevronUpIcon />
+      <ChevronUpIcon aria-hidden="true" className="size-4" />
     </SelectPrimitive.ScrollUpButton>
   )
 }
 
-export interface SelectScrollDownButtonProps
-  extends React.ComponentProps<typeof SelectPrimitive.ScrollDownButton> {}
+export type SelectScrollDownButtonProps = React.ComponentProps<
+  typeof SelectPrimitive.ScrollDownButton
+>
 
 function SelectScrollDownButton({ className, ...props }: SelectScrollDownButtonProps) {
   return (
@@ -245,7 +244,7 @@ function SelectScrollDownButton({ className, ...props }: SelectScrollDownButtonP
       className={cn('flex cursor-default items-center justify-center py-1', className)}
       {...props}
     >
-      <ChevronDownIcon />
+      <ChevronDownIcon aria-hidden="true" className="size-4" />
     </SelectPrimitive.ScrollDownButton>
   )
 }

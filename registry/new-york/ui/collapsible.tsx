@@ -38,8 +38,9 @@ function Collapsible({ ...props }: CollapsibleProps) {
  * Props for the CollapsibleTrigger component.
  * Button that toggles the collapsible's expanded state.
  */
-export interface CollapsibleTriggerProps
-  extends React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger> {}
+export type CollapsibleTriggerProps = React.ComponentProps<
+  typeof CollapsiblePrimitive.CollapsibleTrigger
+>
 
 function CollapsibleTrigger({ ...props }: CollapsibleTriggerProps) {
   return <CollapsiblePrimitive.CollapsibleTrigger data-slot="collapsible-trigger" {...props} />
@@ -49,8 +50,9 @@ function CollapsibleTrigger({ ...props }: CollapsibleTriggerProps) {
  * Props for the CollapsibleContent component.
  * Collapsible content area.
  */
-export interface CollapsibleContentProps
-  extends React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent> {}
+export type CollapsibleContentProps = React.ComponentProps<
+  typeof CollapsiblePrimitive.CollapsibleContent
+>
 
 function CollapsibleContent({ ...props }: CollapsibleContentProps) {
   return <CollapsiblePrimitive.CollapsibleContent data-slot="collapsible-content" {...props} />

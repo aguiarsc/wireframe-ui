@@ -1,80 +1,50 @@
 'use client'
 
 import * as React from 'react'
-import { forwardRef, useImperativeHandle, useState } from 'react'
 import { Button } from '@/registry/new-york/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/new-york/ui/tabs'
-import { ClipboardDocumentCheckIcon, CommandLineIcon } from '@heroicons/react/24/outline'
+import { CheckIcon, ClipboardDocumentIcon, CommandLineIcon } from '@heroicons/react/24/outline'
 import { cn } from '@/lib/utils'
-
-// Wrapper component to provide animation interface for clipboard icon
-const ClipboardCheckIcon = forwardRef<
-  { startAnimation: () => void; stopAnimation: () => void },
-  {
-    className?: string
-    onMouseEnter?: (e: React.MouseEvent) => void
-    onMouseLeave?: (e: React.MouseEvent) => void
-  }
->(({ className, onMouseEnter, onMouseLeave }, ref) => {
-  const [isAnimating, setIsAnimating] = useState(false)
-
-  useImperativeHandle(ref, () => ({
-    startAnimation: () => setIsAnimating(true),
-    stopAnimation: () => setIsAnimating(false),
-  }))
-
-  return (
-    <ClipboardDocumentCheckIcon
-      className={cn(
-        'size-5 transition-all duration-200',
-        isAnimating && 'scale-110 text-green-500',
-        className
-      )}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-    />
-  )
-})
-
-ClipboardCheckIcon.displayName = 'ClipboardCheckIcon'
-
-// Wrapper component for terminal icon
-const TerminalIcon = forwardRef<
-  HTMLElement,
-  {
-    className?: string
-    onMouseEnter?: (e: React.MouseEvent) => void
-    onMouseLeave?: (e: React.MouseEvent) => void
-  }
->(({ className, onMouseEnter, onMouseLeave }) => {
-  return (
-    <CommandLineIcon
-      className={cn('size-5', className)}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-    />
-  )
-})
-
-TerminalIcon.displayName = 'TerminalIcon'
 
 interface InstallationCommandProps {
   name: string
 }
 
 const packageManagers = [
-  { value: 'pnpm', label: 'pnpm', command: 'pnpm', color: '#F9AD00' }, // pnpm yellow/orange
-  { value: 'npm', label: 'npm', command: 'npm', color: '#CB3837' }, // npm red
-  { value: 'yarn', label: 'yarn', command: 'yarn', color: '#2C8EBB' }, // yarn blue
-  { value: 'bun', label: 'bun', command: 'bun', color: '#FBAB7E' }, // bun peach/orange
-]
+  {
+    value: 'pnpm',
+    label: 'pnpm',
+    prefixClass: 'text-amber-700 dark:text-amber-400',
+  },
+  {
+    value: 'npm',
+    label: 'npm',
+    prefixClass: 'text-red-700 dark:text-red-400',
+  },
+  {
+    value: 'yarn',
+    label: 'yarn',
+    prefixClass: 'text-sky-700 dark:text-sky-400',
+  },
+  {
+    value: 'bun',
+    label: 'bun',
+    prefixClass: 'text-orange-700 dark:text-orange-300',
+  },
+] as const
 
 export function InstallationCommand({ name }: InstallationCommandProps) {
   const [activeTab, setActiveTab] = React.useState('pnpm')
-  const copyIconRef = React.useRef<{
-    startAnimation: () => void
-    stopAnimation: () => void
-  } | null>(null)
+  const [copied, setCopied] = React.useState(false)
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current)
+      }
+    }
+  }, [])
 
   const getCommandParts = (pm: string) => {
     const baseCommand = `shadcn@latest add https://wireframe-ui.vercel.app/r/${name}.json`
@@ -84,7 +54,7 @@ export function InstallationCommand({ name }: InstallationCommandProps) {
       case 'npm':
         return { prefix: 'npx', suffix: ` ${baseCommand}` }
       case 'yarn':
-        return { prefix: 'npx', suffix: ` ${baseCommand}` }
+        return { prefix: 'yarn', suffix: ` dlx ${baseCommand}` }
       case 'bun':
         return { prefix: 'bunx', suffix: ` ${baseCommand}` }
       default:
@@ -98,15 +68,28 @@ export function InstallationCommand({ name }: InstallationCommandProps) {
   }
 
   const copyToClipboard = async () => {
-    await navigator.clipboard.writeText(getFullCommand(activeTab))
-    copyIconRef.current?.startAnimation()
-    setTimeout(() => {
-      copyIconRef.current?.stopAnimation()
-    }, 1500)
-  }
-
-  const getColor = (pm: string) => {
-    return packageManagers.find((p) => p.value === pm)?.color || '#000000'
+    const command = getFullCommand(activeTab)
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(command)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = command
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      }
+      setCopied(true)
+      if (timerRef.current) clearTimeout(timerRef.current)
+      timerRef.current = setTimeout(() => {
+        setCopied(false)
+      }, 1500)
+    } catch {
+      setCopied(false)
+    }
   }
 
   return (
@@ -114,11 +97,7 @@ export function InstallationCommand({ name }: InstallationCommandProps) {
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-black dark:bg-white">
-            <TerminalIcon
-              className="text-white dark:text-black"
-              onMouseEnter={(e) => e.stopPropagation()}
-              onMouseLeave={(e) => e.stopPropagation()}
-            />
+            <CommandLineIcon aria-hidden="true" className="size-4 text-white dark:text-black" />
           </div>
           <TabsList className="h-7">
             {packageManagers.map((pm) => (
@@ -129,17 +108,21 @@ export function InstallationCommand({ name }: InstallationCommandProps) {
           </TabsList>
         </div>
         <Button
+          type="button"
           size="sm"
           variant="ghost"
           className="hover:bg-muted h-7 w-7 p-0"
           onClick={copyToClipboard}
+          aria-label={copied ? 'Copied installation command' : 'Copy installation command'}
         >
-          <ClipboardCheckIcon
-            ref={copyIconRef}
-            onMouseEnter={(e) => e.stopPropagation()}
-            onMouseLeave={(e) => e.stopPropagation()}
-          />
-          <span className="sr-only">Copy</span>
+          {copied ? (
+            <CheckIcon aria-hidden="true" className="size-4 text-green-600 dark:text-green-400" />
+          ) : (
+            <ClipboardDocumentIcon aria-hidden="true" className="size-4" />
+          )}
+          <span className="sr-only" aria-live="polite">
+            {copied ? 'Copied' : 'Copy'}
+          </span>
         </Button>
       </div>
       {packageManagers.map((pm) => {
@@ -147,11 +130,10 @@ export function InstallationCommand({ name }: InstallationCommandProps) {
         return (
           <TabsContent key={pm.value} value={pm.value} className="mt-0">
             <div className="bg-muted relative overflow-hidden rounded-md px-3 py-3">
-              <code className="block overflow-hidden font-mono text-xs whitespace-nowrap">
-                <span style={{ color: getColor(pm.value) }}>{parts.prefix}</span>
+              <code className="block overflow-x-auto font-mono text-xs whitespace-nowrap">
+                <span className={cn('font-semibold', pm.prefixClass)}>{parts.prefix}</span>
                 {parts.suffix}
               </code>
-              <div className="from-muted pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l to-transparent" />
             </div>
           </TabsContent>
         )

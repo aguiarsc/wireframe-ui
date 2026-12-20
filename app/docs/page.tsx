@@ -1,8 +1,7 @@
-'use client'
-
-import { useEffect, useState } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteNav } from '@/components/site-nav'
+import { CodeBlock } from '@/components/code-block'
 import {
   Card,
   CardContent,
@@ -20,36 +19,13 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 
-// Code Highlight Component
-function CodeBlock({ code, lang = 'bash' }: { code: string; lang?: string }) {
-  const [highlightedCode, setHighlightedCode] = useState<string>('')
-
-  useEffect(() => {
-    const highlightCode = async () => {
-      const { codeToHtml } = await import('shiki')
-      const html = await codeToHtml(code, {
-        lang,
-        theme: 'catppuccin-macchiato',
-      })
-      setHighlightedCode(html)
-    }
-    highlightCode()
-  }, [code, lang])
-
-  return (
-    <div className="bg-muted/50 overflow-hidden rounded-lg border">
-      {highlightedCode ? (
-        <div
-          className="text-xs [&_pre]:m-0 [&_pre]:overflow-x-auto [&_pre]:bg-transparent! [&_pre]:p-4"
-          dangerouslySetInnerHTML={{ __html: highlightedCode }}
-        />
-      ) : (
-        <pre className="overflow-x-auto p-4">
-          <code className="text-xs">{code}</code>
-        </pre>
-      )}
-    </div>
-  )
+export const metadata: Metadata = {
+  title: 'Documentation',
+  description:
+    'Install wireframe-ui components via the shadcn CLI, import wireframe.css, and start prototyping directly in your IDE.',
+  alternates: {
+    canonical: '/docs',
+  },
 }
 
 export default function DocsPage() {
@@ -58,7 +34,7 @@ export default function DocsPage() {
       <SiteNav />
       <div className="container mx-auto flex min-h-svh flex-col gap-12 px-4 py-16 sm:px-6 lg:px-8">
         {/* Header */}
-        <header className="flex max-w-3xl mx-auto flex-col gap-4">
+        <header className="mx-auto flex max-w-3xl flex-col gap-4">
           <Badge variant="outline" className="w-fit">
             Documentation
           </Badge>
@@ -71,12 +47,12 @@ export default function DocsPage() {
           </p>
         </header>
 
-        <main className="flex flex-1 flex-col gap-12 max-w-4xl mx-auto">
+        <main className="mx-auto flex max-w-4xl flex-1 flex-col gap-12">
           {/* Installation */}
-          <section id="installation" className="space-y-6 scroll-mt-20">
+          <section id="installation" className="scroll-mt-20 space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-                <CommandLineIcon className="size-6" />
+              <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <CommandLineIcon aria-hidden="true" className="size-6" />
                 Installation
               </h2>
               <p className="text-muted-foreground">
@@ -94,14 +70,25 @@ export default function DocsPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium">1. Initialize shadcn/ui (if not already done)</p>
-                  <CodeBlock code="npx shadcn@latest init" />
+                  <p className="text-sm font-medium">
+                    1. Initialize shadcn/ui (if not already done)
+                  </p>
+                  <CodeBlock code="pnpm dlx shadcn@latest init" />
                 </div>
                 <div className="space-y-2">
                   <p className="text-sm font-medium">2. Add wireframe components</p>
-                  <CodeBlock code="npx shadcn@latest add https://wireframe-ui.com/r/text.json" />
-                  <p className="text-xs text-muted-foreground">
+                  <CodeBlock code="pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/text.json" />
+                  <p className="text-muted-foreground text-xs">
                     Replace &quot;text&quot; with any component name from the registry
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">
+                    3. Import wireframe CSS utilities in your <code>globals.css</code>
+                  </p>
+                  <CodeBlock lang="css" code='@import "../lib/wireframe.css";' />
+                  <p className="text-muted-foreground text-xs">
+                    Required for wireframe patterns, emphasis utilities, and animations.
                   </p>
                 </div>
               </CardContent>
@@ -112,7 +99,7 @@ export default function DocsPage() {
                 <CardTitle className="text-lg">Install Multiple Components</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <CodeBlock code="npx shadcn@latest add https://wireframe-ui.com/r/text.json https://wireframe-ui.com/r/button.json https://wireframe-ui.com/r/card.json" />
+                <CodeBlock code="pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/text.json https://wireframe-ui.vercel.app/r/button.json https://wireframe-ui.vercel.app/r/card.json" />
               </CardContent>
             </Card>
 
@@ -124,8 +111,8 @@ export default function DocsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2">
-                <CodeBlock code="npx shadcn@latest add https://wireframe-ui.com/r/blocks/login-form.json" />
-                <Button asChild variant="link" className="p-0 h-auto">
+                <CodeBlock code="pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/login-form.json" />
+                <Button asChild variant="link" className="h-auto p-0">
                   <Link href="/blocks">View all available blocks →</Link>
                 </Button>
               </CardContent>
@@ -135,15 +122,13 @@ export default function DocsPage() {
           <Separator />
 
           {/* Quick Start */}
-          <section id="quick-start" className="space-y-6 scroll-mt-20">
+          <section id="quick-start" className="scroll-mt-20 space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-                <SparklesIcon className="size-6" />
+              <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <SparklesIcon aria-hidden="true" className="size-6" />
                 Quick Start
               </h2>
-              <p className="text-muted-foreground">
-                Start prototyping in minutes
-              </p>
+              <p className="text-muted-foreground">Start prototyping in minutes</p>
             </div>
 
             <Card>
@@ -192,10 +177,10 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
           <Separator />
 
           {/* Resources */}
-          <section id="resources" className="space-y-6 scroll-mt-20">
+          <section id="resources" className="scroll-mt-20 space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-                <DocumentTextIcon className="size-6" />
+              <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <DocumentTextIcon aria-hidden="true" className="size-6" />
                 Resources
               </h2>
             </div>
@@ -205,7 +190,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
                 <CardHeader>
                   <CardTitle className="text-base">Component Library</CardTitle>
                   <CardDescription>
-                    Browse all 40+ wireframe components with live examples
+                    Browse all 45 wireframe components with live examples
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -218,9 +203,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Blocks</CardTitle>
-                  <CardDescription>
-                    Pre-built complex layouts ready to install
-                  </CardDescription>
+                  <CardDescription>9 pre-built complex layouts ready to install</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button asChild variant="outline" size="sm">
@@ -246,9 +229,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Comparison</CardTitle>
-                  <CardDescription>
-                    Technical comparison with shadcn/ui Skeleton
-                  </CardDescription>
+                  <CardDescription>Technical comparison with shadcn/ui Skeleton</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button asChild variant="outline" size="sm">
@@ -262,7 +243,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
           <Separator />
 
           {/* LLMs.txt */}
-          <section id="ai-friendly-documentation" className="space-y-6 scroll-mt-20">
+          <section id="ai-friendly-documentation" className="scroll-mt-20 space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold tracking-tight">AI-Friendly Documentation</h2>
               <p className="text-muted-foreground">
@@ -279,15 +260,15 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Comprehensive AI-friendly documentation that helps LLMs understand and work with
                   wireframe-ui components more effectively.
                 </p>
                 <Button asChild variant="outline" size="sm">
-                  <Link href="/llms.txt" target="_blank">
-                    <ArrowTopRightOnSquareIcon className="mr-2 size-4" />
+                  <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
+                    <ArrowTopRightOnSquareIcon aria-hidden="true" className="mr-2 size-4" />
                     View llms.txt
-                  </Link>
+                  </a>
                 </Button>
               </CardContent>
             </Card>
@@ -310,22 +291,20 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <p className="text-sm text-muted-foreground">
-                    All components are available at:
+                  <p className="text-muted-foreground text-sm">
+                    All components and blocks are available at:
                   </p>
-                  <CodeBlock code="https://wireframe-ui.com/r/[component-name].json" />
+                  <CodeBlock code="https://wireframe-ui.vercel.app/r/[component-name].json" />
                 </CardContent>
               </Card>
 
               <Card id="typescript-support" className="scroll-mt-20">
                 <CardHeader>
                   <CardTitle className="text-base">TypeScript Support</CardTitle>
-                  <CardDescription>
-                    Full TypeScript support with type definitions
-                  </CardDescription>
+                  <CardDescription>Full TypeScript support with type definitions</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     All components are written in TypeScript and include complete type definitions
                     for better developer experience.
                   </p>
@@ -335,12 +314,10 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card'`}
               <Card id="styling" className="scroll-mt-20">
                 <CardHeader>
                   <CardTitle className="text-base">Styling</CardTitle>
-                  <CardDescription>
-                    Built with Tailwind CSS and CSS variables
-                  </CardDescription>
+                  <CardDescription>Built with Tailwind CSS and CSS variables</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     Components use the same theming system as shadcn/ui, making them fully
                     customizable through CSS variables.
                   </p>

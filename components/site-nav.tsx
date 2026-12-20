@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
 import { AnimatedThemeToggler } from '@/components/animated-theme-toggler'
 import { SearchCommand } from '@/components/search-command'
+import { cn } from '@/lib/utils'
 
 function GithubIcon({ className, size = 24 }: { className?: string; size?: number }) {
   return (
@@ -15,6 +16,7 @@ function GithubIcon({ className, size = 24 }: { className?: string; size?: numbe
       height={size}
       viewBox="0 0 24 24"
       fill="currentColor"
+      aria-hidden="true"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -23,167 +25,117 @@ function GithubIcon({ className, size = 24 }: { className?: string; size?: numbe
   )
 }
 
+const NAV_ITEMS = [
+  { key: 'components', label: 'Components', href: '/components' },
+  { key: 'blocks', label: 'Blocks', href: '/blocks' },
+  { key: 'docs', label: 'Docs', href: '/docs' },
+] as const
+
+const MOBILE_EXTRA_ITEMS = [
+  { key: 'comparison', label: 'Comparison', href: '/comparison' },
+  { key: 'migration', label: 'Migration', href: '/migration' },
+] as const
+
 export function SiteNav() {
   const pathname = usePathname()
-  const isComponents = pathname === '/components'
-  const isBlocks = pathname === '/blocks'
-  const isDocs = pathname === '/docs'
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const [hoveredItem, setHoveredItem] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [mobileMenuOpen])
 
   return (
     <header className="sticky top-0 z-50 w-full px-4 pt-4 sm:px-6 lg:px-8">
       <div className="bg-background/95 supports-backdrop-filter:bg-background/60 container mx-auto rounded-lg border backdrop-blur">
         <div className="flex h-14 items-center justify-between px-4 sm:h-16 sm:px-6">
           {/* Logo - Left */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2" aria-label="wireframe-ui home">
             <Image
               src="/logo.svg"
-              alt="Logo"
+              alt="wireframe-ui"
               width={48}
               height={48}
-              className="h-8 w-8 dark:invert sm:h-10 sm:w-10"
+              className="h-8 w-8 sm:h-10 sm:w-10 dark:invert"
             />
           </Link>
 
           {/* Desktop Navigation - Center */}
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center md:flex">
-            <Link
-              href="/components"
-              className="relative px-4 py-2 text-sm font-medium transition-colors duration-300 lg:text-base"
-              style={{
-                color: isComponents ? 'hsl(var(--foreground))' : 'hsl(var(--foreground) / 0.6)',
-              }}
-              onMouseEnter={() => setHoveredItem('components')}
-              onMouseLeave={() => setHoveredItem(null)}
-            >
-              <span className="relative z-10">Components</span>
-              {hoveredItem === 'components' && (
-                <motion.div
-                  layoutId="hover-bg"
-                  className="absolute inset-0 rounded-md bg-foreground/10"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                />
-              )}
-              {isComponents && (
-                <motion.div
-                  layoutId="active-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-              {hoveredItem === 'components' && !isComponents && (
-                <motion.div
-                  layoutId="hover-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-            </Link>
-            <Link
-              href="/blocks"
-              className="relative px-4 py-2 text-sm font-medium transition-colors duration-300 lg:text-base"
-              style={{
-                color: isBlocks ? 'hsl(var(--foreground))' : 'hsl(var(--foreground) / 0.6)',
-              }}
-              onMouseEnter={() => setHoveredItem('blocks')}
-              onMouseLeave={() => setHoveredItem(null)}
-            >
-              <span className="relative z-10">Blocks</span>
-              {hoveredItem === 'blocks' && (
-                <motion.div
-                  layoutId="hover-bg"
-                  className="absolute inset-0 rounded-md bg-foreground/10"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                />
-              )}
-              {isBlocks && (
-                <motion.div
-                  layoutId="active-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-              {hoveredItem === 'blocks' && !isBlocks && (
-                <motion.div
-                  layoutId="hover-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-            </Link>
-            <Link
-              href="/docs"
-              className="relative px-4 py-2 text-sm font-medium transition-colors duration-300 lg:text-base"
-              style={{
-                color: isDocs ? 'hsl(var(--foreground))' : 'hsl(var(--foreground) / 0.6)',
-              }}
-              onMouseEnter={() => setHoveredItem('docs')}
-              onMouseLeave={() => setHoveredItem(null)}
-            >
-              <span className="relative z-10">Docs</span>
-              {hoveredItem === 'docs' && (
-                <motion.div
-                  layoutId="hover-bg"
-                  className="absolute inset-0 rounded-md bg-foreground/10"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                />
-              )}
-              {isDocs && (
-                <motion.div
-                  layoutId="active-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-              {hoveredItem === 'docs' && !isDocs && (
-                <motion.div
-                  layoutId="hover-underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-            </Link>
+          <nav
+            aria-label="Main navigation"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center md:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cn(
+                    'relative px-4 py-2 text-sm font-medium transition-colors duration-300 lg:text-base',
+                    isActive ? 'text-foreground' : 'text-foreground/60 hover:text-foreground'
+                  )}
+                  onMouseEnter={() => setHoveredItem(item.key)}
+                  onMouseLeave={() => setHoveredItem(null)}
+                >
+                  <span className="relative z-10">{item.label}</span>
+                  {hoveredItem === item.key && (
+                    <motion.div
+                      layoutId="hover-bg"
+                      className="bg-foreground/10 absolute inset-0 rounded-md"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  )}
+                  {isActive && (
+                    <motion.div
+                      layoutId="active-underline"
+                      className="bg-foreground absolute right-0 bottom-0 left-0 h-0.5"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  {hoveredItem === item.key && !isActive && (
+                    <motion.div
+                      layoutId="hover-underline"
+                      className="bg-foreground absolute right-0 bottom-0 left-0 h-0.5"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              )
+            })}
           </nav>
 
           {/* Search, GitHub & Theme Toggler - Right */}
-          <div className="hidden items-center gap-2 md:flex lg:gap-3">
+          <div className="flex items-center gap-2 lg:gap-3">
             <SearchCommand />
-            <Link
+            <a
               href="https://github.com/aguiarsc/wireframe-ui"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="wireframe-ui on GitHub"
               className="text-foreground/60 hover:text-foreground/80 transition-colors"
             >
-              <GithubIcon size={22} className="size-5.5" />
-            </Link>
-            <AnimatedThemeToggler className="text-foreground/60 hover:text-foreground/80 transition-colors" />
-          </div>
-
-          {/* Mobile Navigation */}
-          <div className="flex items-center gap-3 md:hidden">
-            <Link
-              href="https://github.com/aguiarsc/wireframe-ui"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground/60 hover:text-foreground/80 transition-colors"
-            >
-              <GithubIcon size={20} className="size-5" />
-            </Link>
+              <GithubIcon size={22} className="size-5 md:size-5.5" />
+            </a>
             <AnimatedThemeToggler className="text-foreground/60 hover:text-foreground/80 transition-colors" />
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-foreground/60 hover:text-foreground/80 flex h-9 w-9 items-center justify-center transition-colors"
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="text-foreground/60 hover:text-foreground/80 flex h-9 w-9 items-center justify-center transition-colors md:hidden"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-menu"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -195,6 +147,7 @@ export function SiteNav() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 {mobileMenuOpen ? (
                   <>
@@ -216,35 +169,28 @@ export function SiteNav() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="bg-background border-t md:hidden">
-          <nav className="container mx-auto flex flex-col space-y-1 px-4 py-4">
-            <Link
-              href="/components"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                isComponents ? 'bg-accent' : 'hover:bg-accent'
-              }`}
-            >
-              Components
-            </Link>
-            <Link
-              href="/blocks"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                isBlocks ? 'bg-accent' : 'hover:bg-accent'
-              }`}
-            >
-              Blocks
-            </Link>
-            <Link
-              href="/docs"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                isDocs ? 'bg-accent' : 'hover:bg-accent'
-              }`}
-            >
-              Docs
-            </Link>
+        <div
+          id="mobile-nav-menu"
+          className="bg-background container mx-auto mt-2 rounded-lg border shadow-sm md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1 px-4 py-4">
+            {[...NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    'rounded-md px-3 py-2 text-base font-medium transition-colors',
+                    isActive ? 'bg-accent text-foreground' : 'hover:bg-accent'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </nav>
         </div>
       )}

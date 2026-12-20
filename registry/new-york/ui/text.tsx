@@ -36,18 +36,18 @@ const textVariants = cva('rounded-full inline-block align-middle', {
     },
     animate: {
       none: '',
-      pulse: 'animate-pulse',
+      pulse: 'animate-pulse motion-reduce:animate-none',
       shimmer: 'wireframe-animate-shimmer',
       typing: 'wireframe-animate-typing',
     },
     emphasis: {
-      primary: 'wireframe-emphasis-primary',
-      secondary: 'wireframe-emphasis-secondary',
-      tertiary: 'wireframe-emphasis-tertiary',
-      subtle: 'wireframe-emphasis-subtle',
+      primary: 'bg-muted-foreground/20',
+      secondary: 'bg-muted-foreground/15',
+      tertiary: 'bg-muted-foreground/10',
+      subtle: 'bg-muted-foreground/5',
     },
     truncate: {
-      true: '!w-full',
+      true: 'w-full!',
       false: '',
     },
   },
@@ -73,7 +73,8 @@ const textVariants = cva('rounded-full inline-block align-middle', {
  * Renders a skeleton text placeholder as an animated line.
  */
 export interface TextProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'color'>,
+  extends
+    Omit<React.ComponentProps<'span'>, 'color'>,
     Omit<VariantProps<typeof textVariants>, 'animate' | 'emphasis'> {
   /**
    * Height of the text line
@@ -122,65 +123,60 @@ export interface TextProps
   hideOn?: ('sm' | 'md' | 'lg' | 'xl')[]
 }
 
-const TextComponent = React.forwardRef<HTMLSpanElement, TextProps>(
-  (
-    { className, size, width, color, animate, emphasis, truncate, responsive, hideOn, ...props },
-    ref
-  ) => {
-    // Emphasis takes priority over color when both are provided
-    const finalColor = emphasis ? undefined : color
+function Text({
+  className,
+  size,
+  width,
+  color,
+  animate,
+  emphasis,
+  truncate,
+  responsive,
+  hideOn,
+  ...props
+}: TextProps) {
+  // Pass null (not undefined) to suppress CVA defaultVariants.color when emphasis is set
+  const finalColor = emphasis ? null : color
 
-    // Generate responsive classes
-    const responsiveClasses = getResponsiveClasses(responsive)
-    const hideOnClasses = getHideOnClasses(hideOn)
+  const responsiveClasses = getResponsiveClasses(responsive)
+  const hideOnClasses = getHideOnClasses(hideOn)
 
-    return (
-      <span
-        ref={ref}
-        data-slot="text"
-        className={cn(
-          textVariants({
-            size,
-            width,
-            color: finalColor,
-            animate,
-            emphasis,
-            truncate,
-          }),
-          responsiveClasses,
-          hideOnClasses,
-          className
-        )}
-        {...props}
-      />
-    )
-  }
-)
+  return (
+    <span
+      data-slot="text"
+      aria-hidden="true"
+      className={cn(
+        textVariants({
+          size,
+          width,
+          color: finalColor,
+          animate,
+          emphasis,
+          truncate,
+        }),
+        responsiveClasses,
+        hideOnClasses,
+        className
+      )}
+      {...props}
+    />
+  )
+}
 
-TextComponent.displayName = 'Text'
+function TextHeading(props: Omit<TextProps, 'size' | 'width'>) {
+  return <Text size="xl" width="lg" {...props} />
+}
 
-// Semantic preset components
-const TextHeading = React.forwardRef<HTMLSpanElement, Omit<TextProps, 'size' | 'width'>>(
-  (props, ref) => <TextComponent ref={ref} size="xl" width="lg" {...props} />
-)
-TextHeading.displayName = 'TextHeading'
+function TextParagraph(props: Omit<TextProps, 'size' | 'width'>) {
+  return <Text size="base" width="full" {...props} />
+}
 
-const TextParagraph = React.forwardRef<HTMLSpanElement, Omit<TextProps, 'size' | 'width'>>(
-  (props, ref) => <TextComponent ref={ref} size="base" width="full" {...props} />
-)
-TextParagraph.displayName = 'TextParagraph'
+function TextCaption(props: Omit<TextProps, 'size' | 'color'>) {
+  return <Text size="sm" color="muted" {...props} />
+}
 
-const TextCaption = React.forwardRef<HTMLSpanElement, Omit<TextProps, 'size' | 'color'>>(
-  (props, ref) => <TextComponent ref={ref} size="sm" color="muted" {...props} />
-)
-TextCaption.displayName = 'TextCaption'
-
-const TextLabel = React.forwardRef<HTMLSpanElement, Omit<TextProps, 'size' | 'width'>>(
-  (props, ref) => <TextComponent ref={ref} size="sm" width="sm" {...props} />
-)
-TextLabel.displayName = 'TextLabel'
-
-// Export as named exports (consistent with other components)
-const Text = TextComponent
+function TextLabel(props: Omit<TextProps, 'size' | 'width'>) {
+  return <Text size="sm" width="sm" {...props} />
+}
 
 export { Text, TextHeading, TextParagraph, TextCaption, TextLabel, textVariants }

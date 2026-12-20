@@ -1,5 +1,3 @@
-'use client'
-
 import { Card, CardContent, CardHeader, CardTitle } from '@/registry/new-york/ui/card'
 import { Text } from '@/registry/new-york/ui/text'
 import { Badge } from '@/registry/new-york/ui/badge'
@@ -164,8 +162,8 @@ export function ProfilePage() {
               <ItemGroup>
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Item key={i} className="min-w-[280px]">
-                    <ItemMedia variant="icon">
-                      <Avatar className="shrink-0">
+                    <ItemMedia>
+                      <Avatar className="size-8 shrink-0">
                         <AvatarFallback />
                       </Avatar>
                     </ItemMedia>

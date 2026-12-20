@@ -34,4 +34,4 @@ Visit https://wireframe-ui.vercel.app to view the documentation, explore blocks,
 
 ## License
 
-Licensed under the [MIT license](https://github.com/aguiarsc/wireframe-ui/blob/main/LICENSE.md).
+Licensed under the [MIT license](https://github.com/aguiarsc/wireframe-ui/blob/master/LICENSE.md).

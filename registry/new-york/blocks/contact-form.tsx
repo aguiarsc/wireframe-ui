@@ -33,66 +33,71 @@ export function ContactForm() {
             <Text width="full" color="muted" />
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="contact-name">
-                <Text width="xs" />
-              </Label>
-              <Input
-                id="contact-name"
-                variant="wireframe"
-                skeletonIcon={<Bars3Icon className="text-muted-foreground" />}
-              />
+        <CardContent>
+          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="contact-name">
+                  <Text width="xs" />
+                </Label>
+                <Input
+                  id="contact-name"
+                  variant="wireframe"
+                  skeletonIcon={
+                    <Bars3Icon aria-hidden="true" className="text-muted-foreground size-4" />
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="contact-email">
+                  <Text width="xs" />
+                </Label>
+                <Input
+                  id="contact-email"
+                  type="email"
+                  variant="wireframe"
+                  skeletonIcon={
+                    <EnvelopeIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                  }
+                />
+              </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="contact-email">
+              <Label htmlFor="subject">
                 <Text width="xs" />
               </Label>
-              <Input
-                id="contact-email"
-                variant="wireframe"
-                skeletonIcon={<EnvelopeIcon className="text-muted-foreground" />}
-              />
+              <Select defaultValue="general">
+                <SelectTrigger id="subject" aria-label="Subject">
+                  <SelectValue placeholder="Select a subject" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="general">
+                    <Text width="sm" />
+                  </SelectItem>
+                  <SelectItem value="support">
+                    <Text width="sm" />
+                  </SelectItem>
+                  <SelectItem value="sales">
+                    <Text width="sm" />
+                  </SelectItem>
+                </SelectContent>
+              </Select>
             </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="subject">
-              <Text width="xs" />
-            </Label>
-            <Select>
-              <SelectTrigger id="subject">
-                <SelectValue>
-                  <Text width="md" />
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="general">
-                  <Text width="sm" />
-                </SelectItem>
-                <SelectItem value="support">
-                  <Text width="sm" />
-                </SelectItem>
-                <SelectItem value="sales">
-                  <Text width="sm" />
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="message">
-              <Text width="xs" />
-            </Label>
-            <Textarea id="message" variant="wireframe" skeletonLines={5} />
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline">
-              <Text width="xs" />
-            </Button>
-            <Button>
-              <Text width="sm" />
-            </Button>
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="message">
+                <Text width="xs" />
+              </Label>
+              <Textarea id="message" variant="wireframe" skeletonLines={5} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline">
+                <Text width="xs" />
+              </Button>
+              <Button type="submit">
+                <Text width="sm" />
+              </Button>
+            </div>
+          </form>
         </CardContent>
       </Card>
     </div>

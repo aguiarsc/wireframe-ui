@@ -8,7 +8,7 @@ import { Button } from '@/registry/new-york/ui/button'
 import { Input } from '@/registry/new-york/ui/input'
 import { Textarea } from '@/registry/new-york/ui/textarea'
 
-export interface InputGroupProps extends React.ComponentProps<'div'> {}
+export type InputGroupProps = React.ComponentProps<'div'>
 
 function InputGroup({ className, ...props }: InputGroupProps) {
   return (
@@ -16,7 +16,7 @@ function InputGroup({ className, ...props }: InputGroupProps) {
       data-slot="input-group"
       role="group"
       className={cn(
-        'group/input-group border-input dark:bg-input/30 relative flex w-full items-center rounded-md border shadow-xs transition-[color,box-shadow] outline-none',
+        'group/input-group border-input dark:bg-input/30 relative flex w-full items-center rounded-md border shadow-xs outline-hidden transition-[color,box-shadow]',
         'h-9 min-w-0 has-[>textarea]:h-auto',
 
         // Variants based on alignment.
@@ -57,24 +57,32 @@ const inputGroupAddonVariants = cva(
   }
 )
 
-export interface InputGroupAddonProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof inputGroupAddonVariants> {}
+export type InputGroupAddonProps = React.ComponentProps<'div'> &
+  VariantProps<typeof inputGroupAddonVariants>
 
-function InputGroupAddon({ className, align = 'inline-start', ...props }: InputGroupAddonProps) {
+function InputGroupAddon({
+  className,
+  align = 'inline-start',
+  onClick,
+  ...props
+}: InputGroupAddonProps) {
   return (
     <div
       role="group"
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
+      {...props}
       onClick={(e) => {
+        onClick?.(e)
         if ((e.target as HTMLElement).closest('button')) {
           return
         }
-        e.currentTarget.parentElement?.querySelector('input')?.focus()
+        const control = e.currentTarget.parentElement?.querySelector<
+          HTMLInputElement | HTMLTextAreaElement
+        >('input, textarea')
+        control?.focus()
       }}
-      {...props}
     />
   )
 }
@@ -93,9 +101,8 @@ const inputGroupButtonVariants = cva('text-sm shadow-none flex gap-2 items-cente
   },
 })
 
-export interface InputGroupButtonProps
-  extends Omit<React.ComponentProps<typeof Button>, 'size'>,
-    VariantProps<typeof inputGroupButtonVariants> {}
+export type InputGroupButtonProps = Omit<React.ComponentProps<typeof Button>, 'size'> &
+  VariantProps<typeof inputGroupButtonVariants>
 
 function InputGroupButton({
   className,
@@ -115,7 +122,7 @@ function InputGroupButton({
   )
 }
 
-export interface InputGroupTextProps extends React.ComponentProps<'span'> {}
+export type InputGroupTextProps = React.ComponentProps<'span'>
 
 function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return (
@@ -129,7 +136,7 @@ function InputGroupText({ className, ...props }: InputGroupTextProps) {
   )
 }
 
-export interface InputGroupInputProps extends React.ComponentProps<typeof Input> {}
+export type InputGroupInputProps = React.ComponentProps<typeof Input>
 
 function InputGroupInput({ className, ...props }: InputGroupInputProps) {
   return (
@@ -144,7 +151,7 @@ function InputGroupInput({ className, ...props }: InputGroupInputProps) {
   )
 }
 
-export interface InputGroupTextareaProps extends React.ComponentProps<typeof Textarea> {}
+export type InputGroupTextareaProps = React.ComponentProps<typeof Textarea>
 
 function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
   return (

@@ -11,7 +11,7 @@ import { Text } from '@/registry/new-york/ui/text'
  * Props for the ItemGroup component.
  * Container for grouping multiple Item components.
  */
-export interface ItemGroupProps extends React.ComponentProps<'div'> {}
+export type ItemGroupProps = React.ComponentProps<'div'>
 
 function ItemGroup({ className, ...props }: ItemGroupProps) {
   return (
@@ -28,7 +28,7 @@ function ItemGroup({ className, ...props }: ItemGroupProps) {
  * Props for the ItemSeparator component.
  * Horizontal separator between items in a group.
  */
-export interface ItemSeparatorProps extends React.ComponentProps<typeof Separator> {}
+export type ItemSeparatorProps = React.ComponentProps<typeof Separator>
 
 function ItemSeparator({ className, ...props }: ItemSeparatorProps) {
   return (
@@ -42,7 +42,7 @@ function ItemSeparator({ className, ...props }: ItemSeparatorProps) {
 }
 
 const itemVariants = cva(
-  'group/item flex items-center border border-transparent text-sm rounded-md transition-colors [a]:hover:bg-accent/50 [a]:transition-colors duration-100 flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+  'group/item flex items-center border border-transparent text-sm rounded-md transition-colors [a]:hover:bg-accent/50 [a]:transition-colors duration-100 flex-wrap outline-hidden focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   {
     variants: {
       variant: {
@@ -94,6 +94,7 @@ function Item({
   const Comp = asChild ? Slot : 'div'
   return (
     <Comp
+      role="listitem"
       data-slot="item"
       data-variant={variant}
       data-size={size}
@@ -124,8 +125,7 @@ const itemMediaVariants = cva(
  * Container for item media (icon or image).
  */
 export interface ItemMediaProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof itemMediaVariants> {
+  extends React.ComponentProps<'div'>, VariantProps<typeof itemMediaVariants> {
   /**
    * Media variant style
    * @default 'default'
@@ -148,7 +148,7 @@ function ItemMedia({ className, variant = 'default', ...props }: ItemMediaProps)
  * Props for the ItemContent component.
  * Container for item title and description.
  */
-export interface ItemContentProps extends React.ComponentProps<'div'> {}
+export type ItemContentProps = React.ComponentProps<'div'>
 
 function ItemContent({ className, ...props }: ItemContentProps) {
   return (
@@ -164,7 +164,7 @@ function ItemContent({ className, ...props }: ItemContentProps) {
  * Props for the ItemTitle component.
  * Title text for the item.
  */
-export interface ItemTitleProps extends React.ComponentProps<'div'> {}
+export type ItemTitleProps = React.ComponentProps<'div'>
 
 function ItemTitle({ className, ...props }: ItemTitleProps) {
   return (
@@ -180,7 +180,7 @@ function ItemTitle({ className, ...props }: ItemTitleProps) {
  * Props for the ItemDescription component.
  * Description text for the item.
  */
-export interface ItemDescriptionProps extends React.ComponentProps<'p'> {}
+export type ItemDescriptionProps = React.ComponentProps<'p'>
 
 function ItemDescription({ className, ...props }: ItemDescriptionProps) {
   return (
@@ -200,7 +200,7 @@ function ItemDescription({ className, ...props }: ItemDescriptionProps) {
  * Props for the ItemActions component.
  * Container for action buttons or icons.
  */
-export interface ItemActionsProps extends React.ComponentProps<'div'> {}
+export type ItemActionsProps = React.ComponentProps<'div'>
 
 function ItemActions({ className, ...props }: ItemActionsProps) {
   return (
@@ -212,7 +212,7 @@ function ItemActions({ className, ...props }: ItemActionsProps) {
  * Props for the ItemHeader component.
  * Header section spanning full width of the item.
  */
-export interface ItemHeaderProps extends React.ComponentProps<'div'> {}
+export type ItemHeaderProps = React.ComponentProps<'div'>
 
 function ItemHeader({ className, ...props }: ItemHeaderProps) {
   return (
@@ -228,7 +228,7 @@ function ItemHeader({ className, ...props }: ItemHeaderProps) {
  * Props for the ItemFooter component.
  * Footer section spanning full width of the item.
  */
-export interface ItemFooterProps extends React.ComponentProps<'div'> {}
+export type ItemFooterProps = React.ComponentProps<'div'>
 
 function ItemFooter({ className, ...props }: ItemFooterProps) {
   return (

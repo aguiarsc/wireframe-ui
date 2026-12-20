@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | wireframe-ui',
   },
   description:
-    'Skip Figma. Build mockups directly in your IDE with copy-paste wireframe components. 30+ production-ready React components built with Tailwind CSS.',
+    'Skip Figma. Build mockups directly in your IDE with copy-paste wireframe components. 45+ React components and blocks built with Tailwind CSS and shadcn/ui.',
   keywords: [
     'wireframe',
     'ui components',
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'wireframe-ui' }],
   creator: 'wireframe-ui',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -32,21 +35,12 @@ export const metadata: Metadata = {
     description:
       'Skip Figma. Build mockups directly in your IDE with copy-paste wireframe components.',
     siteName: 'wireframe-ui',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'wireframe-ui - Wireframe Components for Rapid Prototyping',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'wireframe-ui - Wireframe Components for Rapid Prototyping',
     description:
       'Skip Figma. Build mockups directly in your IDE with copy-paste wireframe components.',
-    images: ['/og-image.png'],
   },
   robots: {
     index: true,

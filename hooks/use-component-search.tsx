@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 export interface SearchableComponent {
   name: string
@@ -11,8 +11,25 @@ export interface SearchableComponent {
 
 export function useComponentSearch(components: SearchableComponent[]) {
   const router = useRouter()
+  const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [query, setQuery] = React.useState(searchParams.get('q') || '')
+  const urlQuery = searchParams.get('q') || ''
+
+  const [localState, setLocalState] = React.useState<{ base: string; value: string }>({
+    base: urlQuery,
+    value: urlQuery,
+  })
+  const debounceRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const query = localState.base === urlQuery ? localState.value : urlQuery
+
+  React.useEffect(() => {
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current)
+      }
+    }
+  }, [])
 
   const filteredComponents = React.useMemo(() => {
     if (!query.trim()) return components
@@ -28,16 +45,24 @@ export function useComponentSearch(components: SearchableComponent[]) {
 
   const updateQuery = React.useCallback(
     (newQuery: string) => {
-      setQuery(newQuery)
-      const params = new URLSearchParams(searchParams.toString())
-      if (newQuery.trim()) {
-        params.set('q', newQuery)
-      } else {
-        params.delete('q')
+      setLocalState({ base: urlQuery, value: newQuery })
+
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current)
       }
-      router.replace(`?${params.toString()}`, { scroll: false })
+
+      debounceRef.current = setTimeout(() => {
+        const params = new URLSearchParams(searchParams.toString())
+        if (newQuery.trim()) {
+          params.set('q', newQuery)
+        } else {
+          params.delete('q')
+        }
+        const qs = params.toString()
+        router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+      }, 150)
     },
-    [router, searchParams]
+    [pathname, router, searchParams, urlQuery]
   )
 
   return {

@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@/registry/new-york/ui/button'
 import {
   Card,
@@ -35,20 +33,20 @@ export function SettingsPage() {
 
       <Tabs defaultValue="profile" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="profile" className="gap-2">
-            <UserIcon className="text-muted-foreground shrink-0" />
+          <TabsTrigger value="profile" aria-label="Profile settings" className="gap-2">
+            <UserIcon aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
             <span className="hidden sm:inline">
               <Text width="xs" />
             </span>
           </TabsTrigger>
-          <TabsTrigger value="account" className="gap-2">
-            <LockClosedIcon className="text-muted-foreground shrink-0" />
+          <TabsTrigger value="account" aria-label="Account settings" className="gap-2">
+            <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
             <span className="hidden sm:inline">
               <Text width="xs" />
             </span>
           </TabsTrigger>
-          <TabsTrigger value="notifications" className="gap-2">
-            <BellIcon className="text-muted-foreground shrink-0" />
+          <TabsTrigger value="notifications" aria-label="Notification settings" className="gap-2">
+            <BellIcon aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
             <span className="hidden sm:inline">
               <Text width="sm" />
             </span>
@@ -80,41 +78,43 @@ export function SettingsPage() {
               <Separator />
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="firstname">
+                  <Label htmlFor="settings-firstname">
                     <Text width="xs" />
                   </Label>
                   <Input
-                    id="firstname"
+                    id="settings-firstname"
                     variant="wireframe"
-                    skeletonIcon={<Bars3Icon className="text-muted-foreground" />}
+                    skeletonIcon={
+                      <Bars3Icon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="lastname">
+                  <Label htmlFor="settings-lastname">
                     <Text width="xs" />
                   </Label>
                   <Input
-                    id="lastname"
+                    id="settings-lastname"
                     variant="wireframe"
-                    skeletonIcon={<Bars3Icon className="text-muted-foreground" />}
+                    skeletonIcon={
+                      <Bars3Icon aria-hidden="true" className="text-muted-foreground size-4" />
+                    }
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="bio">
+                <Label htmlFor="settings-bio">
                   <Text width="xs" />
                 </Label>
-                <Textarea id="bio" variant="wireframe" skeletonLines={3} />
+                <Textarea id="settings-bio" variant="wireframe" skeletonLines={3} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="language">
+                <Label htmlFor="settings-language">
                   <Text width="xs" />
                 </Label>
-                <Select>
-                  <SelectTrigger id="language">
-                    <SelectValue>
-                      <Text width="sm" />
-                    </SelectValue>
+                <Select defaultValue="en">
+                  <SelectTrigger id="settings-language" aria-label="Language">
+                    <SelectValue placeholder="Select language" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="en">
@@ -151,7 +151,9 @@ export function SettingsPage() {
                 <Input
                   id="current-password"
                   variant="wireframe"
-                  skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
+                  skeletonIcon={
+                    <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                  }
                 />
               </div>
               <div className="space-y-2">
@@ -161,7 +163,9 @@ export function SettingsPage() {
                 <Input
                   id="new-password"
                   variant="wireframe"
-                  skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
+                  skeletonIcon={
+                    <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                  }
                 />
               </div>
               <div className="space-y-2">
@@ -171,7 +175,9 @@ export function SettingsPage() {
                 <Input
                   id="confirm-new-password"
                   variant="wireframe"
-                  skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
+                  skeletonIcon={
+                    <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                  }
                 />
               </div>
             </CardContent>
@@ -187,8 +193,8 @@ export function SettingsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="destructive" size="sm">
-                <Text width="sm" />
+              <Button variant="destructive" size="sm" aria-label="Delete account">
+                <Text width="sm" className="bg-white/40" />
               </Button>
             </CardContent>
           </Card>
@@ -210,7 +216,11 @@ export function SettingsPage() {
                   <Text width="md" emphasis="primary" size="sm" />
                   <Text width="xl" color="muted" size="xs" />
                 </div>
-                <Switch defaultChecked className="shrink-0" />
+                <Switch
+                  defaultChecked
+                  aria-label="Toggle email notifications"
+                  className="shrink-0"
+                />
               </div>
               <Separator />
               <div className="flex items-center justify-between gap-4">
@@ -218,7 +228,7 @@ export function SettingsPage() {
                   <Text width="sm" emphasis="primary" size="sm" />
                   <Text width="lg" color="muted" size="xs" />
                 </div>
-                <Switch className="shrink-0" />
+                <Switch aria-label="Toggle push notifications" className="shrink-0" />
               </div>
               <Separator />
               <div className="flex items-center justify-between gap-4">
@@ -226,7 +236,11 @@ export function SettingsPage() {
                   <Text width="lg" emphasis="primary" size="sm" />
                   <Text width="full" color="muted" size="xs" />
                 </div>
-                <Switch defaultChecked className="shrink-0" />
+                <Switch
+                  defaultChecked
+                  aria-label="Toggle marketing notifications"
+                  className="shrink-0"
+                />
               </div>
               <Separator />
               <div className="flex items-center justify-between gap-4">
@@ -234,7 +248,7 @@ export function SettingsPage() {
                   <Text width="md" emphasis="primary" size="sm" />
                   <Text width="xl" color="muted" size="xs" />
                 </div>
-                <Switch className="shrink-0" />
+                <Switch aria-label="Toggle security alerts" className="shrink-0" />
               </div>
             </CardContent>
           </Card>

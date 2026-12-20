@@ -1,9 +1,8 @@
-"use client"
+'use client'
 
-import { motion, MotionStyle, Transition } from "motion/react"
-import { useTheme } from "next-themes"
+import { motion, useReducedMotion, type MotionStyle, type Transition } from 'motion/react'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
 interface BorderBeamProps {
   /**
@@ -58,45 +57,46 @@ export const BorderBeam = ({
   delay = 0,
   duration = 6,
   colorFrom,
+  colorTo,
   transition,
   style,
   reverse = false,
   initialOffset = 0,
   borderWidth = 1,
 }: BorderBeamProps) => {
-  const { theme } = useTheme()
-  
-  // Determine beam color based on theme
-  const getBeamColor = () => {
-    if (colorFrom) return colorFrom
-    // Default: white for dark mode, black for light mode
-    return theme === 'light' ? '#000000' : '#ffffff'
+  const prefersReducedMotion = useReducedMotion()
+
+  if (prefersReducedMotion) {
+    return null
   }
-  
-  const beamColor = getBeamColor()
-  
+
+  const customBackground =
+    colorFrom || colorTo
+      ? `linear-gradient(to left, ${colorFrom ?? 'transparent'}, ${colorTo ?? colorFrom ?? 'transparent'}, transparent)`
+      : undefined
+
   return (
     <div
+      aria-hidden="true"
       className="pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--border-beam-width) border-transparent [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)] [mask-composite:intersect] [mask-clip:padding-box,border-box]"
       style={
         {
-          "--border-beam-width": `${borderWidth}px`,
+          '--border-beam-width': `${borderWidth}px`,
         } as React.CSSProperties
       }
     >
       <motion.div
         className={cn(
-          "absolute aspect-square",
-          !colorFrom && "bg-gradient-to-l from-transparent via-black to-transparent dark:via-white",
+          'absolute aspect-square',
+          !customBackground &&
+            'bg-gradient-to-l from-transparent via-black to-transparent dark:via-white',
           className
         )}
         style={
           {
             width: size,
             offsetPath: `rect(0 auto auto 0 round ${size}px)`,
-            ...(colorFrom && {
-              background: `linear-gradient(to left, transparent, ${beamColor}, transparent)`,
-            }),
+            ...(customBackground && { background: customBackground }),
             ...style,
           } as MotionStyle
         }
@@ -108,7 +108,7 @@ export const BorderBeam = ({
         }}
         transition={{
           repeat: Infinity,
-          ease: "linear",
+          ease: 'linear',
           duration,
           delay: -delay,
           ...transition,

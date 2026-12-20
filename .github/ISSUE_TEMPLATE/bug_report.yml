@@ -17,26 +17,12 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: component
     attributes:
-      label: Which component is affected?
-      description: Select the component(s) experiencing the issue
-      multiple: true
-      options:
-        - Accordion
-        - Alert
-        - Avatar
-        - Badge
-        - Button
-        - Card
-        - Checkbox
-        - Dialog
-        - Input
-        - Select
-        - Tabs
-        - Toast
-        - Other/Multiple
+      label: Affected component(s) or block(s)
+      description: Which component(s), block(s), or site page is experiencing the issue?
+      placeholder: e.g., Text, Sidebar, Sonner, Login Form, /docs
     validations:
       required: true
 
@@ -46,9 +32,9 @@ body:
       label: Steps to reproduce
       description: Steps to reproduce the behavior
       placeholder: |
-        1. Go to '...'
-        2. Click on '...'
-        3. Scroll down to '...'
+        1. Install component via `pnpm dlx shadcn@latest add ...`
+        2. Render ...
+        3. Click / interact with ...
         4. See error
     validations:
       required: true
@@ -78,15 +64,6 @@ body:
       description: If applicable, add screenshots or videos to help explain the problem
       placeholder: Paste images or links here
 
-  - type: input
-    id: version
-    attributes:
-      label: Package version
-      description: Which version of wireframe-ui are you using?
-      placeholder: e.g., 1.0.0
-    validations:
-      required: true
-
   - type: dropdown
     id: browser
     attributes:
@@ -108,9 +85,9 @@ body:
       label: Environment
       description: Please provide your environment details
       placeholder: |
-        - OS: [e.g., macOS 13.0, Windows 11]
-        - Node version: [e.g., 18.0.0]
-        - Framework: [e.g., Next.js 14, React 18]
+        - OS: [e.g., macOS 15, Windows 11, Ubuntu 24.04]
+        - Node version: [e.g., 22.x]
+        - Framework: [e.g., Next.js 16, React 19, Tailwind CSS v4]
       value: |
         - OS: 
         - Node version: 
@@ -133,7 +110,7 @@ body:
       options:
         - label: I have searched for similar issues before creating this report
           required: true
-        - label: I am using the latest version of wireframe-ui
+        - label: I have verified the issue with the latest registry JSON from wireframe-ui.vercel.app
           required: false
         - label: I have provided all the requested information above
           required: true

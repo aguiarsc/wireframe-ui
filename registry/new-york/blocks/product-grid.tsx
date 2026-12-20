@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Card,
   CardContent,
@@ -24,7 +22,7 @@ import {
   HeartIcon,
   MagnifyingGlassIcon,
   ShoppingCartIcon,
-  SparklesIcon,
+  StarIcon,
 } from '@heroicons/react/24/outline'
 
 export function ProductGrid() {
@@ -38,15 +36,16 @@ export function ProductGrid() {
         <div className="flex gap-2">
           <div className="relative flex-1 md:w-64">
             <Input
+              aria-label="Search products"
               variant="wireframe"
-              skeletonIcon={<MagnifyingGlassIcon className="text-muted-foreground" />}
+              skeletonIcon={
+                <MagnifyingGlassIcon aria-hidden="true" className="text-muted-foreground size-4" />
+              }
             />
           </div>
-          <Select>
-            <SelectTrigger className="w-[140px]">
-              <SelectValue>
-                <Text width="xs" />
-              </SelectValue>
+          <Select defaultValue="popular">
+            <SelectTrigger aria-label="Sort products" className="w-[140px]">
+              <SelectValue placeholder="Sort by" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="popular">
@@ -72,9 +71,10 @@ export function ProductGrid() {
                 <Button
                   size="icon"
                   variant="secondary"
-                  className="h-8 w-8 opacity-0 transition-opacity group-hover:opacity-100"
+                  aria-label="Add to wishlist"
+                  className="h-8 w-8 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
                 >
-                  <HeartIcon className="text-muted-foreground" />
+                  <HeartIcon aria-hidden="true" className="text-muted-foreground size-4" />
                 </Button>
               </div>
               {i % 3 === 0 && (
@@ -94,8 +94,9 @@ export function ProductGrid() {
               </CardDescription>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <SparklesIcon
+                  <StarIcon
                     key={star}
+                    aria-hidden="true"
                     className={
                       star <= 4
                         ? 'size-3.5 fill-yellow-400 text-yellow-400'
@@ -108,8 +109,8 @@ export function ProductGrid() {
             </CardHeader>
             <CardContent className="flex items-center justify-between p-4 pt-0">
               <Text width="sm" emphasis="primary" size="lg" />
-              <Button size="sm">
-                <ShoppingCartIcon className="text-muted-foreground" />
+              <Button size="sm" aria-label="Add to cart">
+                <ShoppingCartIcon aria-hidden="true" className="text-muted-foreground size-4" />
                 <Text width="xs" />
               </Button>
             </CardContent>

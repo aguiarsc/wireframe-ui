@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import {
   Card,
@@ -15,9 +17,7 @@ interface ComponentPreviewProps {
   title: string
   description: string
   children: React.ReactNode
-  dependencies?: string[]
   className?: string
-  searchQuery?: string
   apiProps?: Array<{ name: string; type: string; description?: string }>
 }
 
@@ -32,7 +32,7 @@ export function ComponentPreview({
   const [showApi, setShowApi] = React.useState(false)
 
   return (
-    <Card id={name} className={cn('flex flex-col bg-transparent scroll-mt-20', className)}>
+    <Card id={name} className={cn('flex scroll-mt-20 flex-col bg-transparent', className)}>
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 space-y-1">
@@ -41,9 +41,10 @@ export function ComponentPreview({
           </div>
           {apiProps && (
             <Button
+              type="button"
               variant="outline"
               size="sm"
-              onClick={() => setShowApi(!showApi)}
+              onClick={() => setShowApi((prev) => !prev)}
               className="rounded-full"
             >
               {showApi ? 'Preview' : 'API'}
@@ -53,28 +54,34 @@ export function ComponentPreview({
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         {showApi && apiProps ? (
-          <div className="space-y-4 rounded-md border p-6">
+          <div className="space-y-4 rounded-md border p-4 sm:p-6">
             <div>
-              <h3 className="mb-4 text-lg font-semibold">API Reference</h3>
-              <p className="text-muted-foreground mb-4 text-sm">{description}</p>
+              <h3 className="mb-2 text-lg font-semibold">API Reference</h3>
+              <p className="text-muted-foreground text-sm">{description}</p>
             </div>
-            <div className="space-y-4">
-              <div className="border-b pb-2">
-                <div className="grid grid-cols-3 gap-4 text-sm font-medium">
-                  <div>Prop</div>
-                  <div>Type</div>
-                  <div>Description</div>
-                </div>
-              </div>
-              {apiProps.map((prop) => (
-                <div key={prop.name} className="grid grid-cols-3 gap-4 text-sm">
-                  <div className="font-mono text-xs">{prop.name}</div>
-                  <div className="text-muted-foreground font-mono text-xs">{prop.type}</div>
-                  <div className="text-muted-foreground text-xs">
-                    {prop.description || '—'}
-                  </div>
-                </div>
-              ))}
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b text-sm font-medium">
+                    <th className="pr-3 pb-2 font-medium">Prop</th>
+                    <th className="pr-3 pb-2 font-medium">Type</th>
+                    <th className="pb-2 font-medium">Description</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {apiProps.map((prop) => (
+                    <tr key={prop.name} className="align-top">
+                      <td className="py-2 pr-3 font-mono whitespace-nowrap">{prop.name}</td>
+                      <td className="text-muted-foreground py-2 pr-3 font-mono break-words">
+                        {prop.type}
+                      </td>
+                      <td className="text-muted-foreground py-2 break-words">
+                        {prop.description || '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         ) : (

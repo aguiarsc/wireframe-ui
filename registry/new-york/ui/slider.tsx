@@ -51,8 +51,8 @@ export interface SliderProps extends React.ComponentProps<typeof SliderPrimitive
 
 function Slider({ className, defaultValue, value, min = 0, max = 100, ...props }: SliderProps) {
   const _values = React.useMemo(
-    () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
-    [value, defaultValue, min, max]
+    () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min]),
+    [value, defaultValue, min]
   )
 
   return (

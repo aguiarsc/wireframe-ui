@@ -4,52 +4,50 @@ import * as React from 'react'
 import * as ContextMenuPrimitive from '@radix-ui/react-context-menu'
 
 import { cn } from '@/lib/utils'
-import { CheckIcon, ChevronRightIcon, ArrowPathIcon } from '@heroicons/react/24/outline'
+import { CheckIcon, ChevronRightIcon } from '@heroicons/react/24/outline'
 import { Text } from '@/registry/new-york/ui/text'
 
-export interface ContextMenuProps extends React.ComponentProps<typeof ContextMenuPrimitive.Root> {}
+export type ContextMenuProps = React.ComponentProps<typeof ContextMenuPrimitive.Root>
 
 function ContextMenu({ ...props }: ContextMenuProps) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }
 
-export interface ContextMenuTriggerProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Trigger> {}
+export type ContextMenuTriggerProps = React.ComponentProps<typeof ContextMenuPrimitive.Trigger>
 
 function ContextMenuTrigger({ ...props }: ContextMenuTriggerProps) {
   return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />
 }
 
-export interface ContextMenuGroupProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Group> {}
+export type ContextMenuGroupProps = React.ComponentProps<typeof ContextMenuPrimitive.Group>
 
 function ContextMenuGroup({ ...props }: ContextMenuGroupProps) {
   return <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
 }
 
-export interface ContextMenuPortalProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Portal> {}
+export type ContextMenuPortalProps = React.ComponentProps<typeof ContextMenuPrimitive.Portal>
 
 function ContextMenuPortal({ ...props }: ContextMenuPortalProps) {
   return <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
 }
 
-export interface ContextMenuSubProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Sub> {}
+export type ContextMenuSubProps = React.ComponentProps<typeof ContextMenuPrimitive.Sub>
 
 function ContextMenuSub({ ...props }: ContextMenuSubProps) {
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
 }
 
-export interface ContextMenuRadioGroupProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup> {}
+export type ContextMenuRadioGroupProps = React.ComponentProps<
+  typeof ContextMenuPrimitive.RadioGroup
+>
 
 function ContextMenuRadioGroup({ ...props }: ContextMenuRadioGroupProps) {
   return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props} />
 }
 
-export interface ContextMenuSubTriggerProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> {
+export interface ContextMenuSubTriggerProps extends React.ComponentProps<
+  typeof ContextMenuPrimitive.SubTrigger
+> {
   inset?: boolean
 }
 
@@ -70,13 +68,14 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4" />
     </ContextMenuPrimitive.SubTrigger>
   )
 }
 
-export interface ContextMenuSubContentProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.SubContent> {}
+export type ContextMenuSubContentProps = React.ComponentProps<
+  typeof ContextMenuPrimitive.SubContent
+>
 
 function ContextMenuSubContent({ className, ...props }: ContextMenuSubContentProps) {
   return (
@@ -91,8 +90,7 @@ function ContextMenuSubContent({ className, ...props }: ContextMenuSubContentPro
   )
 }
 
-export interface ContextMenuContentProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Content> {}
+export type ContextMenuContentProps = React.ComponentProps<typeof ContextMenuPrimitive.Content>
 
 function ContextMenuContent({ className, ...props }: ContextMenuContentProps) {
   return (
@@ -109,8 +107,9 @@ function ContextMenuContent({ className, ...props }: ContextMenuContentProps) {
   )
 }
 
-export interface ContextMenuItemProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Item> {
+export interface ContextMenuItemProps extends React.ComponentProps<
+  typeof ContextMenuPrimitive.Item
+> {
   inset?: boolean
   variant?: 'default' | 'destructive'
 }
@@ -135,8 +134,9 @@ function ContextMenuItem({
   )
 }
 
-export interface ContextMenuCheckboxItemProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem> {}
+export type ContextMenuCheckboxItemProps = React.ComponentProps<
+  typeof ContextMenuPrimitive.CheckboxItem
+>
 
 function ContextMenuCheckboxItem({
   className,
@@ -156,7 +156,7 @@ function ContextMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CheckIcon />
+          <CheckIcon aria-hidden="true" className="size-4" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -164,8 +164,7 @@ function ContextMenuCheckboxItem({
   )
 }
 
-export interface ContextMenuRadioItemProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.RadioItem> {}
+export type ContextMenuRadioItemProps = React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>
 
 function ContextMenuRadioItem({ className, children, ...props }: ContextMenuRadioItemProps) {
   return (
@@ -179,7 +178,7 @@ function ContextMenuRadioItem({ className, children, ...props }: ContextMenuRadi
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <ArrowPathIcon className="fill-current" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-current" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -187,8 +186,9 @@ function ContextMenuRadioItem({ className, children, ...props }: ContextMenuRadi
   )
 }
 
-export interface ContextMenuLabelProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Label> {
+export interface ContextMenuLabelProps extends React.ComponentProps<
+  typeof ContextMenuPrimitive.Label
+> {
   inset?: boolean
 }
 
@@ -203,8 +203,7 @@ function ContextMenuLabel({ className, inset, ...props }: ContextMenuLabelProps)
   )
 }
 
-export interface ContextMenuSeparatorProps
-  extends React.ComponentProps<typeof ContextMenuPrimitive.Separator> {}
+export type ContextMenuSeparatorProps = React.ComponentProps<typeof ContextMenuPrimitive.Separator>
 
 function ContextMenuSeparator({ className, ...props }: ContextMenuSeparatorProps) {
   return (
@@ -216,7 +215,7 @@ function ContextMenuSeparator({ className, ...props }: ContextMenuSeparatorProps
   )
 }
 
-export interface ContextMenuShortcutProps extends React.ComponentProps<'span'> {}
+export type ContextMenuShortcutProps = React.ComponentProps<'span'>
 
 function ContextMenuShortcut({ className, ...props }: ContextMenuShortcutProps) {
   return (
@@ -233,9 +232,8 @@ function ContextMenuItemWireframe({
   width = 'md',
   className,
   ...props
-}: Omit<React.ComponentProps<typeof ContextMenuPrimitive.Item>, 'children'> & {
+}: Omit<ContextMenuItemProps, 'children'> & {
   width?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-  variant?: 'default' | 'destructive'
 }) {
   return (
     <ContextMenuItem className={className} {...props}>

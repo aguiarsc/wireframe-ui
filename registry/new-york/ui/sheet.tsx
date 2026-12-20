@@ -7,31 +7,31 @@ import { cn } from '@/lib/utils'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { Text } from '@/registry/new-york/ui/text'
 
-export interface SheetProps extends React.ComponentProps<typeof SheetPrimitive.Root> {}
+export type SheetProps = React.ComponentProps<typeof SheetPrimitive.Root>
 
 function Sheet({ ...props }: SheetProps) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-export interface SheetTriggerProps extends React.ComponentProps<typeof SheetPrimitive.Trigger> {}
+export type SheetTriggerProps = React.ComponentProps<typeof SheetPrimitive.Trigger>
 
 function SheetTrigger({ ...props }: SheetTriggerProps) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-export interface SheetCloseProps extends React.ComponentProps<typeof SheetPrimitive.Close> {}
+export type SheetCloseProps = React.ComponentProps<typeof SheetPrimitive.Close>
 
 function SheetClose({ ...props }: SheetCloseProps) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
-export interface SheetPortalProps extends React.ComponentProps<typeof SheetPrimitive.Portal> {}
+export type SheetPortalProps = React.ComponentProps<typeof SheetPrimitive.Portal>
 
 function SheetPortal({ ...props }: SheetPortalProps) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
 }
 
-export interface SheetOverlayProps extends React.ComponentProps<typeof SheetPrimitive.Overlay> {}
+export type SheetOverlayProps = React.ComponentProps<typeof SheetPrimitive.Overlay>
 
 function SheetOverlay({ className, ...props }: SheetOverlayProps) {
   return (
@@ -72,7 +72,7 @@ function SheetContent({ className, children, side = 'right', ...props }: SheetCo
       >
         {children}
         <SheetPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
-          <XMarkIcon className="size-6" />
+          <XMarkIcon aria-hidden="true" className="size-4" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
@@ -80,7 +80,7 @@ function SheetContent({ className, children, side = 'right', ...props }: SheetCo
   )
 }
 
-export interface SheetHeaderProps extends React.ComponentProps<'div'> {}
+export type SheetHeaderProps = React.ComponentProps<'div'>
 
 function SheetHeader({ className, ...props }: SheetHeaderProps) {
   return (
@@ -92,7 +92,7 @@ function SheetHeader({ className, ...props }: SheetHeaderProps) {
   )
 }
 
-export interface SheetFooterProps extends React.ComponentProps<'div'> {}
+export type SheetFooterProps = React.ComponentProps<'div'>
 
 function SheetFooter({ className, ...props }: SheetFooterProps) {
   return (
@@ -104,7 +104,7 @@ function SheetFooter({ className, ...props }: SheetFooterProps) {
   )
 }
 
-export interface SheetTitleProps extends React.ComponentProps<typeof SheetPrimitive.Title> {}
+export type SheetTitleProps = React.ComponentProps<typeof SheetPrimitive.Title>
 
 function SheetTitle({ className, ...props }: SheetTitleProps) {
   return (
@@ -116,8 +116,7 @@ function SheetTitle({ className, ...props }: SheetTitleProps) {
   )
 }
 
-export interface SheetDescriptionProps
-  extends React.ComponentProps<typeof SheetPrimitive.Description> {}
+export type SheetDescriptionProps = React.ComponentProps<typeof SheetPrimitive.Description>
 
 function SheetDescription({ className, ...props }: SheetDescriptionProps) {
   return (

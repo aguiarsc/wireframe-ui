@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { PhotoIcon } from '@heroicons/react/24/outline'
 
@@ -8,14 +9,14 @@ import { Text } from '@/registry/new-york/ui/text'
  * Props for the Empty component.
  * An empty state component with wireframe helpers for titles, descriptions, and media.
  */
-export interface EmptyProps extends React.ComponentProps<'div'> {}
+export type EmptyProps = React.ComponentProps<'div'>
 
 function Empty({ className, ...props }: EmptyProps) {
   return (
     <div
       data-slot="empty"
       className={cn(
-        'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12',
+        'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border border-dashed p-6 text-center text-balance md:p-12',
         className
       )}
       {...props}
@@ -27,7 +28,7 @@ function Empty({ className, ...props }: EmptyProps) {
  * Props for the EmptyHeader component.
  * Container for empty state title and media.
  */
-export interface EmptyHeaderProps extends React.ComponentProps<'div'> {}
+export type EmptyHeaderProps = React.ComponentProps<'div'>
 
 function EmptyHeader({ className, ...props }: EmptyHeaderProps) {
   return (
@@ -59,8 +60,7 @@ const emptyMediaVariants = cva(
  * Icon or image for the empty state.
  */
 export interface EmptyMediaProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof emptyMediaVariants> {
+  extends React.ComponentProps<'div'>, VariantProps<typeof emptyMediaVariants> {
   /**
    * Media variant style
    * @default 'default'
@@ -83,7 +83,7 @@ function EmptyMedia({ className, variant = 'default', ...props }: EmptyMediaProp
  * Props for the EmptyTitle component.
  * Title text for the empty state.
  */
-export interface EmptyTitleProps extends React.ComponentProps<'div'> {}
+export type EmptyTitleProps = React.ComponentProps<'div'>
 
 function EmptyTitle({ className, ...props }: EmptyTitleProps) {
   return (
@@ -99,7 +99,7 @@ function EmptyTitle({ className, ...props }: EmptyTitleProps) {
  * Props for the EmptyDescription component.
  * Description text for the empty state.
  */
-export interface EmptyDescriptionProps extends React.ComponentProps<'p'> {}
+export type EmptyDescriptionProps = React.ComponentProps<'div'>
 
 function EmptyDescription({ className, ...props }: EmptyDescriptionProps) {
   return (
@@ -118,7 +118,7 @@ function EmptyDescription({ className, ...props }: EmptyDescriptionProps) {
  * Props for the EmptyContent component.
  * Container for empty state actions and additional content.
  */
-export interface EmptyContentProps extends React.ComponentProps<'div'> {}
+export type EmptyContentProps = React.ComponentProps<'div'>
 
 function EmptyContent({ className, ...props }: EmptyContentProps) {
   return (
@@ -152,7 +152,7 @@ function EmptyDescriptionWireframe({
   width = 'lg',
   className,
   ...props
-}: Omit<React.ComponentProps<'p'>, 'children'> & {
+}: Omit<React.ComponentProps<'div'>, 'children'> & {
   width?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
 }) {
   return (
@@ -170,7 +170,7 @@ function EmptyMediaWireframe({
 }: React.ComponentProps<'div'> & { variant?: 'default' | 'icon' }) {
   return (
     <EmptyMedia variant={variant} className={className} {...props}>
-      {children || <PhotoIcon className="text-muted-foreground" />}
+      {children || <PhotoIcon aria-hidden="true" className="text-muted-foreground" />}
     </EmptyMedia>
   )
 }

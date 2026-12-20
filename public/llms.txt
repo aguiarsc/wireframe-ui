@@ -1,215 +1,167 @@
-# wireframe-ui - LLM Context
+# wireframe-ui
 
-**Purpose:** Wireframe components for React. Skip Figma, prototype in your IDE.
-**Site:** https://wireframe-ui.vercel.app
-**Repo:** https://github.com/aguiarsc/wireframe-ui
+> Wireframe components for rapid prototyping in React, Tailwind CSS v4, and shadcn/ui. Skip Figma and build mockups directly in your IDE, then replace placeholders with real content while keeping ~85% of your structure intact.
 
-## Installation
+## Overview
 
-```bash
-npx shadcn@latest add https://wireframe-ui.vercel.app/r/text
-```
+wireframe-ui is a copy-paste shadcn/ui registry containing **45 UI components**, **9 pre-built blocks**, **3 core library files**, and **1 responsive hook**. All components are built with TypeScript, React 19, Tailwind CSS v4, Radix UI, and Heroicons.
 
-## Core Concept
-
-**Wireframe → Production = Same structure, swap placeholders**
-
-```tsx
-// Wireframe
-<Text width="lg" />
-<Media type="image" />
-
-// Production (same layout)
-<h1>{title}</h1>
-<img src={url} alt={alt} />
-```
-
-## Key Components
-
-### Text
-```tsx
-<Text width="lg" size="xl" emphasis="primary" />
-<Text lines={3} />
-<Text size={{ base: 'sm', md: 'lg' }} /> // Responsive
-<Text.Heading level={1} />
-```
-
-**Props:** width, size, emphasis, animation, lines, pattern
-
-### Media
-```tsx
-<Media type="image" aspectRatio="video" />
-```
-
-**Props:** type (image|video|audio), aspectRatio (square|video|portrait)
-
-### Card
-```tsx
-<Card>
-  <CardHeader><Text width="lg" /></CardHeader>
-  <CardContent><Text lines={3} /></CardContent>
-</Card>
-```
-
-### Section
-```tsx
-<Section variant="hero">
-  <Section.Heading />
-  <Section.Paragraph />
-</Section>
-```
-
-**Variants:** hero, content-two-column, feature-grid
-
-### Table
-```tsx
-<Table>
-  <TableHeader>
-    <TableRow><TableHeadWireframe width="md" /></TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow><TableCellWireframe width="lg" /></TableRow>
-  </TableBody>
-</Table>
-```
-
-### Forms
-```tsx
-<Input variant="wireframe" />
-<Button skeleton />
-<Select skeleton />
-```
-
-## Common Patterns
-
-**Dashboard Card:**
-```tsx
-<Card>
-  <CardHeader>
-    <Text width="sm" size="sm" />
-  </CardHeader>
-  <CardContent>
-    <Text width="md" emphasis="primary" size="xl" />
-  </CardContent>
-</Card>
-```
-
-**User Profile:**
-```tsx
-<div className="flex items-center gap-4">
-  <Avatar><AvatarFallback /></Avatar>
-  <Text width="md" />
-</div>
-```
-
-## Migration Example
-
-**Before (Wireframe):**
-```tsx
-function ProductCard() {
-  return (
-    <Card>
-      <Media type="image" aspectRatio="square" />
-      <CardHeader>
-        <CardTitle><Text width="lg" /></CardTitle>
-      </CardHeader>
-      <CardContent><Text lines={2} /></CardContent>
-      <CardFooter><Button variant="wireframe" /></CardFooter>
-    </Card>
-  )
-}
-```
-
-**After (Production):**
-```tsx
-function ProductCard({ product }) {
-  return (
-    <Card>
-      <img src={product.image} alt={product.name} />
-      <CardHeader>
-        <CardTitle>{product.name}</CardTitle>
-      </CardHeader>
-      <CardContent><p>{product.description}</p></CardContent>
-      <CardFooter>
-        <Button onClick={() => addToCart(product)}>Add to Cart</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-```
-
-**What changed:** Placeholders → Real data. Structure stays identical.
-
-## Props Reference
-
-**Emphasis:** primary (40%), secondary (30%), tertiary (20%), quaternary (10%)
-**Animation:** pulse, shimmer, typing, none
-**Pattern:** line, striped, dotted, crosshatch, wave
-**Sizes:** xs, sm, base, lg, xl
-**Widths:** xs, sm, md, lg, xl, 2xl, 3xl, full
-
-## Responsive System
-
-```tsx
-// Old (still works)
-<Text responsive={{ base: { size: 'sm' }, md: { size: 'lg' } }} />
-
-// New (preferred)
-<Text size={{ base: 'sm', md: 'lg' }} />
-```
-
-**Breakpoints:** base (mobile), sm (640px), md (768px), lg (1024px), xl (1280px)
-
-## AI Assistant Guidelines
-
-**DO:**
-- Use wireframe components for prototyping
-- Keep component structure during migration
-- Use semantic sub-components (Text.Heading)
-- Apply responsive props
-
-**DON'T:**
-- Mix wireframe and real data
-- Add `<Text>` children: `<Text>Hello</Text>` ❌
-- Add onClick to skeleton buttons
-- Use `<Text>` in production code
-
-**Common Mistakes:**
-```tsx
-// Wrong
-<Text>Hello World</Text>
-<Input variant="wireframe" onClick={fn} />
-
-// Right
-<Text width="lg" />
-<Input variant="wireframe" />
-```
-
-## File Locations
-
-```
-registry/new-york/ui/          # Components
-registry/new-york/lib/         # Types, utils, CSS
-  ├── wireframe-types.ts       # TypeScript types
-  ├── wireframe-utils.ts       # getResponsiveClasses()
-  └── wireframe.css            # Custom styles
-```
-
-## TypeScript
-
-```typescript
-type WireframeSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl'
-type WireframeEmphasis = 'primary' | 'secondary' | 'tertiary' | 'quaternary'
-
-interface ResponsiveProps<T> {
-  base?: T; sm?: T; md?: T; lg?: T; xl?: T
-}
-```
-
-## Tech Stack
-
-React 18+, Next.js 15+, TypeScript, Tailwind CSS, shadcn/ui compatible
+- **Website:** https://wireframe-ui.vercel.app
+- **Registry Base URL:** https://wireframe-ui.vercel.app/r/
+- **Repository:** https://github.com/aguiarsc/wireframe-ui
+- **License:** MIT
 
 ---
 
-**Philosophy:** Code-first wireframing. Fast prototyping. 85% code reuse on migration.
+## Installation
+
+1. Initialize shadcn/ui in your project (if not already configured):
+
+```bash
+pnpm dlx shadcn@latest init
+```
+
+2. Install any component or block by its `.json` registry URL:
+
+```bash
+pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/text.json
+pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/card.json https://wireframe-ui.vercel.app/r/button.json
+pnpm dlx shadcn@latest add https://wireframe-ui.vercel.app/r/login-form.json
+```
+
+3. Import `wireframe.css` in your `globals.css` (required for `.wireframe-line`, `.wireframe-block`, pattern utilities, and animations):
+
+```css
+@import "../lib/wireframe.css";
+```
+
+---
+
+## Core Foundation: `<Text />`
+
+`Text` (`@/components/ui/text`) renders a rounded placeholder bar (`<span>` with `aria-hidden="true"`).
+
+### Props (`TextProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `size` | `'xs' \| 'sm' \| 'base' \| 'lg' \| 'xl'` | `'base'` | Line height (`h-2` to `h-5`) |
+| `width` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Line width (`w-16` to `w-full`) |
+| `color` | `'default' \| 'muted' \| 'subtle' \| 'primary' \| 'secondary' \| 'accent'` | `'default'` | Background tint |
+| `emphasis` | `'primary' \| 'secondary' \| 'tertiary' \| 'subtle'` | — | Opacity hierarchy (`20% / 15% / 10% / 5%`); overrides `color` |
+| `animate` | `'none' \| 'pulse' \| 'shimmer' \| 'typing'` | `'none'` | Animation style (respects `prefers-reduced-motion`) |
+| `truncate` | `boolean` | `false` | Sets `w-full!` with `max-w-*` matching `width` |
+| `responsive` | `ResponsiveProps<{ size?: WireframeSize; width?: WireframeWidth }>` | — | Breakpoint-specific size/width (`base`, `sm`, `md`, `lg`, `xl`) |
+| `hideOn` | `('sm' \| 'md' \| 'lg' \| 'xl')[]` | — | Breakpoints where the placeholder is hidden |
+
+### Named Exports from `@/components/ui/text`
+
+`Text`, `TextHeading`, `TextParagraph`, `TextCaption`, `TextLabel`, `textVariants`
+
+### Examples
+
+```tsx
+import { Text, TextHeading, TextParagraph } from '@/components/ui/text'
+
+<Text width="lg" emphasis="primary" />
+<Text width="md" animate="shimmer" />
+<Text responsive={{ base: { size: 'sm', width: 'sm' }, md: { size: 'lg', width: 'xl' } }} />
+<Text width="sm" hideOn={['sm']} />
+<TextHeading />
+<TextParagraph />
+```
+
+---
+
+## Composition Primitives
+
+### `<Heading />` (`@/components/ui/heading`)
+- `level?: 1 | 2 | 3 | 4 | 5 | 6` (default `1`)
+- `as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'`
+- Also accepts `color`, `animate`, `emphasis`, `truncate`, `responsive`, `hideOn`, plus standard heading HTML attributes.
+
+### `<Paragraph />` (`@/components/ui/paragraph`)
+- `lines?: number` (default `3`)
+- `lastLineWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'` (default `'lg'`)
+- `size?: WireframeSize`, `color?: WireframeColor`, `emphasis?: WireframeEmphasis`
+- `spacing?: 'tight' | 'normal' | 'relaxed'` (default `'normal'`)
+
+### `<ListGroup />` (`@/components/ui/list-group`)
+- `items?: number` (default `3`)
+- `variant?: 'bullet' | 'number' | 'none'` (default `'bullet'`)
+- `size?: WireframeSize`, `itemWidth?: WireframeWidth`, `spacing?: 'tight' | 'normal' | 'relaxed'`
+
+### `<Stack />` (`@/components/ui/stack`)
+- `direction?: 'vertical' | 'horizontal'` (default `'vertical'`)
+- `spacing?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'` (default `'md'`)
+- `align?: 'start' | 'center' | 'end' | 'stretch'` (default `'stretch'`)
+- `justify?: 'start' | 'center' | 'end' | 'between' | 'around'` (default `'start'`)
+
+### `<Section />` (`@/components/ui/section`)
+- `variant?: 'hero' | 'content-two-column' | 'feature-grid' | 'custom'` (default `'custom'`)
+- `spacing?: 'tight' | 'normal' | 'relaxed'` (default `'normal'`)
+- Preset variants (`hero`, `content-two-column`, `feature-grid`) render built-in wireframe layouts; `custom` renders `children`.
+
+### `<Media />` (`@/components/ui/media`)
+- `type?: 'image' | 'video' | 'audio'` (default `'image'`)
+- `aspectRatio?: 'square' | 'video' | 'portrait' | 'auto'` (default `'video'`)
+- `src?: string`, `alt?: string`, `loading?: boolean`, `captionsSrc?: string`, `onLoad?: () => void`, `onError?: () => void`
+
+---
+
+## Wireframe Input & Helper Patterns
+
+- **`Input`** (`@/components/ui/input`): `variant?: 'default' | 'wireframe'`, `skeletonMaxLength?: number`, `skeletonIcon?: React.ReactNode`
+- **`Textarea`** (`@/components/ui/textarea`): `variant?: 'default' | 'wireframe'`, `skeletonMaxLength?: number`, `skeletonLines?: number`
+- **`Card`** (`@/components/ui/card`): `wireframe?: 'compact' | 'detailed' | 'none'`
+- **Wireframe helpers**: `AlertWireframe`, `BadgeWireframe`, `ButtonGroupTextWireframe`, `CarouselItemWireframe`, `ChartWireframe`, `CollapsibleWireframeExample`, `ContextMenuItemWireframe`, `ContextMenuLabelWireframe`, `DialogWireframeExample`, `DrawerWireframeExample`, `EmptyTitleWireframe`, `EmptyDescriptionWireframe`, `EmptyMediaWireframe`, `FieldLabelWireframe`, `FieldDescriptionWireframe`, `HoverCardWireframeExample`, `ItemTitleWireframe`, `ItemDescriptionWireframe`, `ItemMediaWireframe`, `MenubarWireframeExample`, `SheetTitleWireframe`, `SheetDescriptionWireframe`, `SidebarGroupLabelWireframe`, `SidebarMenuButtonWireframe`, `SonnerWireframeExample`, `TableCellWireframe`, `TableHeadWireframe`, `TooltipWireframeExample`.
+
+---
+
+## Complete Registry Catalog
+
+### UI Components (45)
+
+Install any item via `https://wireframe-ui.vercel.app/r/<name>.json`:
+
+`accordion`, `alert`, `avatar`, `badge`, `breadcrumb`, `button`, `button-group`, `card`, `carousel`, `chart`, `checkbox`, `collapsible`, `context-menu`, `dialog`, `drawer`, `empty`, `field`, `form`, `heading`, `hover-card`, `input`, `input-group`, `item`, `kbd`, `label`, `list-group`, `media`, `menubar`, `pagination`, `paragraph`, `section`, `select`, `separator`, `sheet`, `sidebar`, `slider`, `sonner`, `stack`, `switch`, `table`, `tabs`, `text`, `textarea`, `toggle`, `tooltip`
+
+### Blocks (9)
+
+Install any block via `https://wireframe-ui.vercel.app/r/<name>.json`:
+
+`hero-section`, `login-form`, `register-form`, `contact-form`, `dashboard`, `pricing`, `product-grid`, `profile-page`, `settings-page`
+
+### Core Library & Hooks (4)
+
+`wireframe` (`wireframe.css`), `wireframe-types`, `wireframe-utils`, `use-mobile`
+
+---
+
+## Migration Pattern (Wireframe → Production)
+
+Replace `<Text />` placeholders with real copy/data and remove `variant="wireframe"` from `<Input>` / `<Textarea>` while preserving your `Card`, `Label`, `Button`, layout, and Tailwind classes:
+
+```tsx
+// Wireframe
+<Card>
+  <CardHeader>
+    <CardTitle><Text width="md" /></CardTitle>
+  </CardHeader>
+  <CardContent className="space-y-4">
+    <Input variant="wireframe" />
+    <Button className="w-full"><Text width="sm" /></Button>
+  </CardContent>
+</Card>
+
+// Production
+<Card>
+  <CardHeader>
+    <CardTitle>Sign In</CardTitle>
+  </CardHeader>
+  <CardContent className="space-y-4">
+    <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+    <Button type="submit" className="w-full">Continue</Button>
+  </CardContent>
+</Card>
+```

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "heading",
-  "type": "registry:ui",
   "title": "Heading",
   "description": "A composition component that renders appropriately sized Text based on heading level (1-6).",
   "dependencies": [],
@@ -11,8 +10,9 @@
   "files": [
     {
       "path": "registry/new-york/ui/heading.tsx",
-      "content": "import * as React from 'react'\r\n\r\nimport { Text, type TextProps } from '@/registry/new-york/ui/text'\r\nimport { cn } from '@/lib/utils'\r\n\r\n/**\r\n * Props for the Heading component.\r\n * Renders a Text component sized appropriately for heading levels.\r\n */\r\nexport interface HeadingProps extends Omit<TextProps, 'size' | 'width'> {\r\n  /**\r\n   * Semantic heading level (affects size and width)\r\n   * @default 1\r\n   */\r\n  level?: 1 | 2 | 3 | 4 | 5 | 6\r\n  /**\r\n   * HTML element to render (overrides semantic level)\r\n   * @default `h${level}`\r\n   */\r\n  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'\r\n}\r\n\r\nconst Heading = React.forwardRef<HTMLElement, HeadingProps>(\r\n  ({ level = 1, as, className, ...props }, ref) => {\r\n    // Map heading levels to appropriate text sizes\r\n    const sizeMap = {\r\n      1: 'xl' as const,\r\n      2: 'lg' as const,\r\n      3: 'lg' as const,\r\n      4: 'base' as const,\r\n      5: 'sm' as const,\r\n      6: 'sm' as const,\r\n    }\r\n\r\n    // Map heading levels to appropriate widths\r\n    const widthMap = {\r\n      1: 'lg' as const,\r\n      2: 'lg' as const,\r\n      3: 'md' as const,\r\n      4: 'md' as const,\r\n      5: 'sm' as const,\r\n      6: 'sm' as const,\r\n    }\r\n\r\n    // Use the 'as' prop if provided, otherwise default to the semantic heading tag\r\n    const Component = (as || `h${level}`) as React.ElementType\r\n\r\n    return (\r\n      <Component ref={ref} className={cn(className)}>\r\n        <Text size={sizeMap[level]} width={widthMap[level]} {...props} />\r\n      </Component>\r\n    )\r\n  }\r\n)\r\n\r\nHeading.displayName = 'Heading'\r\n\r\nexport { Heading }\r\n",
+      "content": "import * as React from 'react'\n\nimport { Text, type TextProps } from '@/registry/new-york/ui/text'\nimport { cn } from '@/lib/utils'\n\n/**\n * Props for the Heading component.\n * Renders a Text component sized appropriately for heading levels.\n */\nexport interface HeadingProps\n  extends\n    Omit<React.ComponentProps<'h1'>, 'color'>,\n    Pick<TextProps, 'color' | 'animate' | 'emphasis' | 'truncate' | 'responsive' | 'hideOn'> {\n  /**\n   * Semantic heading level (affects size and width)\n   * @default 1\n   */\n  level?: 1 | 2 | 3 | 4 | 5 | 6\n  /**\n   * HTML element to render (overrides semantic level)\n   * @default `h${level}`\n   */\n  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'\n}\n\nconst HEADING_SIZE_MAP = {\n  1: 'xl',\n  2: 'lg',\n  3: 'lg',\n  4: 'base',\n  5: 'sm',\n  6: 'sm',\n} as const\n\nconst HEADING_WIDTH_MAP = {\n  1: 'lg',\n  2: 'lg',\n  3: 'md',\n  4: 'md',\n  5: 'sm',\n  6: 'sm',\n} as const\n\nfunction Heading({\n  level = 1,\n  as,\n  color,\n  animate,\n  emphasis,\n  truncate,\n  responsive,\n  hideOn,\n  className,\n  ...props\n}: HeadingProps) {\n  const Component = (as || `h${level}`) as React.ElementType\n\n  return (\n    <Component data-slot=\"heading\" className={cn(className)} {...props}>\n      <Text\n        size={HEADING_SIZE_MAP[level]}\n        width={HEADING_WIDTH_MAP[level]}\n        color={color}\n        animate={animate}\n        emphasis={emphasis}\n        truncate={truncate}\n        responsive={responsive}\n        hideOn={hideOn}\n      />\n    </Component>\n  )\n}\n\nexport { Heading }\n",
       "type": "registry:ui"
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

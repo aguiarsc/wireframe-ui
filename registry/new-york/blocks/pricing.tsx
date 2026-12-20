@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@/registry/new-york/ui/button'
 import {
   Card,
@@ -66,7 +64,7 @@ export function Pricing() {
           </CardContent>
         </Card>
 
-        <Card className="border-primary relative overflow-hidden">
+        <Card className="border-primary relative">
           <div className="absolute -top-3 left-1/2 -translate-x-1/2">
             <Badge>
               <Text width="xs" />

@@ -1,5 +1,3 @@
-'use client'
-
 import * as React from 'react'
 import {
   Card,
@@ -17,7 +15,6 @@ interface BlockPreviewProps {
   description: string
   children: React.ReactNode
   className?: string
-  installCommand?: string
   components?: string[]
 }
 
@@ -27,11 +24,10 @@ export function BlockPreview({
   description,
   children,
   className,
-  installCommand,
   components,
 }: BlockPreviewProps) {
   return (
-    <Card id={name} className={cn('flex flex-col bg-transparent scroll-mt-20', className)}>
+    <Card id={name} className={cn('flex scroll-mt-20 flex-col bg-transparent', className)}>
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 space-y-1">
@@ -47,7 +43,7 @@ export function BlockPreview({
         <div className="space-y-4">
           <div className="space-y-2">
             <p className="text-muted-foreground text-xs font-medium">Installation</p>
-            <InstallationCommand name={installCommand || name} />
+            <InstallationCommand name={name} />
           </div>
           {components && components.length > 0 && (
             <div className="space-y-2">

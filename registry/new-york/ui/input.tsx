@@ -36,24 +36,36 @@ function Input({
   variant = 'default',
   skeletonMaxLength = DEFAULT_SKELETON_MAX_LENGTH,
   skeletonIcon,
+  value: controlledValue,
+  defaultValue,
+  onChange,
+  onFocus,
+  onBlur,
+  maxLength,
   ...props
 }: InputProps) {
-  const [value, setValue] = React.useState('')
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(
+    defaultValue !== undefined ? String(defaultValue) : ''
+  )
   const [isFocused, setIsFocused] = React.useState(false)
 
+  const isControlled = controlledValue !== undefined
+  const currentValue = isControlled ? String(controlledValue) : uncontrolledValue
   const isSkeletonMode = variant === 'wireframe'
 
-  // Calculate width based on input length
   const getSkeletonWidth = () => {
-    if (value.length === 0) return 'w-48'
-    if (value.length < WIDTH_THRESHOLD_SMALL) return 'w-16'
-    if (value.length < WIDTH_THRESHOLD_MEDIUM) return 'w-24'
-    if (value.length < WIDTH_THRESHOLD_LARGE) return 'w-32'
+    if (currentValue.length === 0) return 'w-48'
+    if (currentValue.length < WIDTH_THRESHOLD_SMALL) return 'w-16'
+    if (currentValue.length < WIDTH_THRESHOLD_MEDIUM) return 'w-24'
+    if (currentValue.length < WIDTH_THRESHOLD_LARGE) return 'w-32'
     return 'w-48'
   }
 
-  const showSkeleton = isSkeletonMode && !isFocused && value.length === 0
-  const showTypingSkeleton = isSkeletonMode && value.length > 0 && value.length <= skeletonMaxLength
+  const effectiveMaxLength = maxLength ?? skeletonMaxLength
+  const showSkeleton = isSkeletonMode && !isFocused && currentValue.length === 0
+  const showFocusedEmpty = isSkeletonMode && isFocused && currentValue.length === 0
+  const showTypingSkeleton =
+    isSkeletonMode && currentValue.length > 0 && currentValue.length <= effectiveMaxLength
 
   if (isSkeletonMode) {
     return (
@@ -62,29 +74,44 @@ function Input({
           type={type}
           data-slot="input"
           className={cn(
-            'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+            'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-hidden transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
             'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
             'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
             'text-transparent caret-transparent',
             skeletonIcon ? 'pl-10' : '',
             className
           )}
-          value={value}
+          {...props}
+          value={currentValue}
+          maxLength={effectiveMaxLength}
           onChange={(e) => {
-            if (e.target.value.length <= skeletonMaxLength) {
-              setValue(e.target.value)
+            if (e.target.value.length <= effectiveMaxLength) {
+              if (!isControlled) {
+                setUncontrolledValue(e.target.value)
+              }
+              onChange?.(e)
             }
           }}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          maxLength={skeletonMaxLength}
-          {...props}
+          onFocus={(e) => {
+            setIsFocused(true)
+            onFocus?.(e)
+          }}
+          onBlur={(e) => {
+            setIsFocused(false)
+            onBlur?.(e)
+          }}
         />
-        <div className="pointer-events-none absolute inset-0 flex items-center gap-2 px-3">
-          <div className="pointer-events-auto">
-            {skeletonIcon || <Bars3Icon className="text-muted-foreground" />}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center gap-2 px-3"
+        >
+          <div className="shrink-0">
+            {skeletonIcon || <Bars3Icon className="text-muted-foreground size-4" />}
           </div>
           {showSkeleton && <span className="wireframe-line h-3.5 w-48" />}
+          {showFocusedEmpty && (
+            <span className="bg-muted-foreground/50 h-4 w-0.5 animate-pulse motion-reduce:animate-none" />
+          )}
           {showTypingSkeleton && (
             <span
               className={cn('wireframe-line h-3.5 transition-all duration-200', getSkeletonWidth())}
@@ -100,11 +127,17 @@ function Input({
       type={type}
       data-slot="input"
       className={cn(
-        'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+        'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-hidden transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
         'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
         className
       )}
+      value={controlledValue}
+      defaultValue={defaultValue}
+      onChange={onChange}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      maxLength={maxLength}
       {...props}
     />
   )

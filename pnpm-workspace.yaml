@@ -1,0 +1,22 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.1': '^7.1.1'
+  'minimatch@<3.1.4': '^3.1.4'
+  'brace-expansion@>=1.0.0 <1.1.20': '^1.1.20'
+  'fast-uri@>=3.0.0 <3.1.9': '^3.1.9'
+  'flatted@<3.4.0': '^3.4.0'
+  'js-yaml@>=4.0.0 <4.3.2': '^4.3.2'
+  'picomatch@<2.3.2': '^2.3.2'
+  'picomatch@>=4.0.0 <4.0.4': '^4.0.4'
+  'source-map-js@<1.2.2': '^1.2.2'
+  'ws@>=7.0.0 <7.5.11': '^7.5.11'
+  'zod@>=4.0.0 <4.6.6': '^4.6.6'
+  'semver@>=6.0.0 <6.3.2': '^6.3.2'
+  'semver@>=7.0.0 <7.8.6': '^7.8.6'
+  'ajv@>=8.0.0 <8.18.0': '^8.18.0'
+  '@humanfs/node@<0.16.8': '^0.16.8'
+  'mdast-util-to-hast@>=13.0.0 <13.2.1': '^13.2.1'

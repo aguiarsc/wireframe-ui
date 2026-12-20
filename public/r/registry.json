@@ -8,8 +8,11 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
-      "dependencies": ["@radix-ui/react-accordion", "@heroicons/react"],
-      "registryDependencies": ["text"],
+      "dependencies": [
+        "@radix-ui/react-accordion",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/new-york/ui/accordion.tsx",
@@ -22,8 +25,13 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Displays a callout for user attention with optional icon and variant styles.",
-      "dependencies": ["class-variance-authority", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/alert.tsx",
@@ -36,7 +44,10 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "An image element with a fallback for representing the user.",
-      "dependencies": ["@radix-ui/react-avatar", "@heroicons/react"],
+      "dependencies": [
+        "@radix-ui/react-avatar",
+        "@heroicons/react"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -50,8 +61,14 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Displays a badge or a component that looks like a badge with multiple variants.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/badge.tsx",
@@ -64,7 +81,10 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Displays the path to the current resource using a hierarchy of links.",
-      "dependencies": ["@radix-ui/react-slot", "@heroicons/react"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@heroicons/react"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -78,7 +98,10 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Displays a button or a component that looks like a button with multiple variants and sizes.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -106,7 +129,10 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A control that allows the user to toggle between checked and not checked.",
-      "dependencies": ["@radix-ui/react-checkbox", "@heroicons/react"],
+      "dependencies": [
+        "@radix-ui/react-checkbox",
+        "@heroicons/react"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -120,8 +146,14 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "An interactive component which expands/collapses a panel.",
-      "dependencies": ["@radix-ui/react-collapsible", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-collapsible",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/collapsible.tsx",
@@ -134,8 +166,14 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
-      "dependencies": ["@radix-ui/react-dialog", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/dialog.tsx",
@@ -148,8 +186,14 @@
       "type": "registry:ui",
       "title": "Drawer",
       "description": "A panel that slides out from the edge of the screen with support for multiple directions.",
-      "dependencies": ["vaul", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "vaul",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/drawer.tsx",
@@ -162,8 +206,14 @@
       "type": "registry:ui",
       "title": "Hover Card",
       "description": "For sighted users to preview content available behind a link.",
-      "dependencies": ["@radix-ui/react-hover-card", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-hover-card",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/hover-card.tsx",
@@ -176,8 +226,12 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "A text input field with support for various types and validation states.",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/wireframe.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/input.tsx",
@@ -190,7 +244,9 @@
       "type": "registry:ui",
       "title": "Media",
       "description": "A container for displaying images and videos with loading states and fallback placeholders.",
-      "dependencies": ["@heroicons/react"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -218,7 +274,9 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Renders an accessible label associated with form controls.",
-      "dependencies": ["@radix-ui/react-label"],
+      "dependencies": [
+        "@radix-ui/react-label"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -232,8 +290,13 @@
       "type": "registry:ui",
       "title": "Menubar",
       "description": "A visually persistent menu common in desktop applications with nested menus and items.",
-      "dependencies": ["@radix-ui/react-menubar", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-menubar",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/menubar.tsx",
@@ -246,8 +309,12 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Pagination with page navigation, next and previous links.",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/pagination.tsx",
@@ -260,7 +327,10 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "Displays a list of options for the user to pick from with keyboard navigation support.",
-      "dependencies": ["@radix-ui/react-select", "@heroicons/react"],
+      "dependencies": [
+        "@radix-ui/react-select",
+        "@heroicons/react"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -274,7 +344,9 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Visually or semantically separates content with horizontal or vertical orientation.",
-      "dependencies": ["@radix-ui/react-separator"],
+      "dependencies": [
+        "@radix-ui/react-separator"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -288,7 +360,9 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "An input where the user selects a value from within a given range.",
-      "dependencies": ["@radix-ui/react-slider"],
+      "dependencies": [
+        "@radix-ui/react-slider"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -302,8 +376,14 @@
       "type": "registry:ui",
       "title": "Text",
       "description": "A skeleton text placeholder component that renders thin animated lines for text content.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["wireframe-types", "wireframe-utils", "wireframe"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/wireframe-types.json",
+        "https://wireframe-ui.vercel.app/r/wireframe-utils.json",
+        "https://wireframe-ui.vercel.app/r/wireframe.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/text.tsx",
@@ -316,8 +396,15 @@
       "type": "registry:ui",
       "title": "Sonner",
       "description": "An opinionated toast component for React with beautiful animations and icons.",
-      "dependencies": ["sonner", "next-themes", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "sonner",
+        "next-themes",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/sonner.tsx",
@@ -330,7 +417,9 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "A control that allows the user to toggle between checked and unchecked states.",
-      "dependencies": ["@radix-ui/react-switch"],
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -344,7 +433,9 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "A set of layered sections of content with tab triggers for switching between them.",
-      "dependencies": ["@radix-ui/react-tabs"],
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -359,7 +450,9 @@
       "title": "Textarea",
       "description": "A multi-line text input field with auto-resizing support.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/wireframe.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/textarea.tsx",
@@ -372,7 +465,10 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "A two-state button that can be either on or off with multiple variants.",
-      "dependencies": ["@radix-ui/react-toggle", "class-variance-authority"],
+      "dependencies": [
+        "@radix-ui/react-toggle",
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -386,8 +482,14 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "A popup that displays information related to an element when focused or hovered.",
-      "dependencies": ["@radix-ui/react-tooltip", "@heroicons/react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/tooltip.tsx",
@@ -414,7 +516,7 @@
       "type": "registry:lib",
       "title": "Wireframe Types",
       "description": "TypeScript type definitions for wireframe components.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
@@ -429,11 +531,27 @@
       "title": "Wireframe Utilities",
       "description": "Utility functions for wireframe components including responsive class generation and visibility helpers.",
       "dependencies": [],
-      "registryDependencies": ["wireframe-types"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/wireframe-types.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/lib/wireframe-utils.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile Hook",
+      "description": "Responsive viewport hook for detecting mobile breakpoints.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "hooks/use-mobile.tsx",
+          "type": "registry:hook"
         }
       ]
     },
@@ -443,7 +561,9 @@
       "title": "Paragraph",
       "description": "A composition component that renders multiple Text lines to simulate paragraph content.",
       "dependencies": [],
-      "registryDependencies": ["text"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/paragraph.tsx",
@@ -457,7 +577,9 @@
       "title": "Heading",
       "description": "A composition component that renders appropriately sized Text based on heading level (1-6).",
       "dependencies": [],
-      "registryDependencies": ["text"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/heading.tsx",
@@ -471,7 +593,10 @@
       "title": "ListGroup",
       "description": "A composition component that renders list items with Text placeholders for wireframe prototyping.",
       "dependencies": [],
-      "registryDependencies": ["text"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/wireframe-types.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/list-group.tsx",
@@ -499,7 +624,11 @@
       "title": "Section",
       "description": "A composition component with preset variants for common layout patterns (hero, content-two-column, feature-grid).",
       "dependencies": [],
-      "registryDependencies": ["text", "paragraph", "heading"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/paragraph.json",
+        "https://wireframe-ui.vercel.app/r/heading.json",
+        "https://wireframe-ui.vercel.app/r/wireframe.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/section.tsx",
@@ -513,7 +642,9 @@
       "title": "Table",
       "description": "A data table component with wireframe helpers for headers and cells.",
       "dependencies": [],
-      "registryDependencies": ["text"],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/table.tsx",
@@ -526,8 +657,15 @@
       "type": "registry:ui",
       "title": "Item",
       "description": "A flexible item component for lists with wireframe helpers for titles, descriptions, and media.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "@heroicons/react"],
-      "registryDependencies": ["separator", "text"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/item.tsx",
@@ -540,8 +678,13 @@
       "type": "registry:ui",
       "title": "Context Menu",
       "description": "A context menu component with wireframe helpers for menu items and labels.",
-      "dependencies": ["@radix-ui/react-context-menu", "@heroicons/react"],
-      "registryDependencies": ["text"],
+      "dependencies": [
+        "@radix-ui/react-context-menu",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/context-menu.tsx",
@@ -550,15 +693,21 @@
       ]
     },
     {
-      "name": "file",
+      "name": "field",
       "type": "registry:ui",
       "title": "Field Components",
       "description": "Form field components with wireframe helpers for labels and descriptions.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["label", "separator", "text"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/label.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
-          "path": "registry/new-york/ui/file.tsx",
+          "path": "registry/new-york/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -568,8 +717,14 @@
       "type": "registry:ui",
       "title": "Carousel",
       "description": "A carousel component with wireframe helper for slide content.",
-      "dependencies": ["embla-carousel-react", "@heroicons/react"],
-      "registryDependencies": ["button", "text"],
+      "dependencies": [
+        "embla-carousel-react",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/carousel.tsx",
@@ -582,8 +737,14 @@
       "type": "registry:ui",
       "title": "Button Group",
       "description": "A button group component with wireframe helper for text labels.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
-      "registryDependencies": ["separator", "text"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/button-group.tsx",
@@ -596,8 +757,14 @@
       "type": "registry:ui",
       "title": "Input Group",
       "description": "An input group component for combining inputs with addons and buttons.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["button", "input", "textarea"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/textarea.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/input-group.tsx",
@@ -610,8 +777,14 @@
       "type": "registry:ui",
       "title": "Form",
       "description": "Form components built on top of react-hook-form for managing form state.",
-      "dependencies": ["@radix-ui/react-label", "@radix-ui/react-slot", "react-hook-form"],
-      "registryDependencies": ["label"],
+      "dependencies": [
+        "@radix-ui/react-label",
+        "@radix-ui/react-slot",
+        "react-hook-form"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/label.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/form.tsx",
@@ -624,8 +797,13 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "A slide-out panel component with wireframe helpers for titles and descriptions.",
-      "dependencies": ["@radix-ui/react-dialog", "@heroicons/react"],
-      "registryDependencies": ["text"],
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/sheet.tsx",
@@ -638,8 +816,20 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "A collapsible sidebar component with wireframe helpers for menu items and labels.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "@heroicons/react"],
-      "registryDependencies": ["button", "input", "separator", "sheet", "text", "tooltip"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/sheet.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/tooltip.json",
+        "https://wireframe-ui.vercel.app/r/use-mobile.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/sidebar.tsx",
@@ -652,8 +842,12 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "Chart components built on recharts with wireframe placeholder helper.",
-      "dependencies": ["recharts"],
-      "registryDependencies": ["text"],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/wireframe.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/chart.tsx",
@@ -666,8 +860,13 @@
       "type": "registry:ui",
       "title": "Empty State",
       "description": "An empty state component with wireframe helpers for titles, descriptions, and media.",
-      "dependencies": ["class-variance-authority", "@heroicons/react"],
-      "registryDependencies": ["text"],
+      "dependencies": [
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/text.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/empty.tsx",
@@ -680,8 +879,17 @@
       "type": "registry:block",
       "title": "Hero Section",
       "description": "Landing page hero with badge, heading, CTA buttons, and feature list",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button", "text", "heading", "badge", "media", "stack"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/heading.json",
+        "https://wireframe-ui.vercel.app/r/badge.json",
+        "https://wireframe-ui.vercel.app/r/media.json",
+        "https://wireframe-ui.vercel.app/r/stack.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/hero-section.tsx",
@@ -695,8 +903,18 @@
       "type": "registry:block",
       "title": "Login Form",
       "description": "Authentication form with email/password inputs and social login options",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button", "card", "input", "label", "text", "separator", "checkbox"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/label.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/checkbox.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/login-form.tsx",
@@ -710,8 +928,18 @@
       "type": "registry:block",
       "title": "Register Form",
       "description": "Multi-step registration with tabs for personal and account information",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button", "card", "input", "label", "text", "checkbox", "tabs"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/label.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/checkbox.json",
+        "https://wireframe-ui.vercel.app/r/tabs.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/register-form.tsx",
@@ -725,8 +953,18 @@
       "type": "registry:block",
       "title": "Contact Form",
       "description": "Professional contact form with name, email, subject, and message fields",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button", "card", "input", "label", "text", "textarea", "select"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/label.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/textarea.json",
+        "https://wireframe-ui.vercel.app/r/select.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/contact-form.tsx",
@@ -740,8 +978,17 @@
       "type": "registry:block",
       "title": "Dashboard",
       "description": "Admin dashboard with stat cards, charts, recent activity, and data table",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["card", "text", "chart", "badge", "table", "avatar"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/chart.json",
+        "https://wireframe-ui.vercel.app/r/badge.json",
+        "https://wireframe-ui.vercel.app/r/table.json",
+        "https://wireframe-ui.vercel.app/r/avatar.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/dashboard.tsx",
@@ -755,8 +1002,17 @@
       "type": "registry:block",
       "title": "Pricing",
       "description": "Three-tier pricing cards with features and highlighted popular plan",
-      "dependencies": ["@heroicons/react"],
-      "registryDependencies": ["button", "card", "text", "badge", "separator", "heading"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/badge.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/heading.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/blocks/pricing.tsx",
@@ -770,16 +1026,18 @@
       "type": "registry:block",
       "title": "Product Grid",
       "description": "E-commerce product listing with search, filters, and product cards",
-      "dependencies": ["@heroicons/react"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
       "registryDependencies": [
-        "card",
-        "text",
-        "badge",
-        "button",
-        "media",
-        "heading",
-        "select",
-        "input"
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/badge.json",
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/media.json",
+        "https://wireframe-ui.vercel.app/r/heading.json",
+        "https://wireframe-ui.vercel.app/r/select.json",
+        "https://wireframe-ui.vercel.app/r/input.json"
       ],
       "files": [
         {
@@ -794,17 +1052,19 @@
       "type": "registry:block",
       "title": "Profile Page",
       "description": "User profile with avatar, bio, stats, and tabbed content",
-      "dependencies": ["@heroicons/react"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
       "registryDependencies": [
-        "card",
-        "text",
-        "badge",
-        "button",
-        "avatar",
-        "separator",
-        "tabs",
-        "media",
-        "item"
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/badge.json",
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/avatar.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/tabs.json",
+        "https://wireframe-ui.vercel.app/r/media.json",
+        "https://wireframe-ui.vercel.app/r/item.json"
       ],
       "files": [
         {
@@ -819,19 +1079,21 @@
       "type": "registry:block",
       "title": "Settings Page",
       "description": "Multi-tab settings interface for profile, account, and notifications",
-      "dependencies": ["@heroicons/react"],
+      "dependencies": [
+        "@heroicons/react"
+      ],
       "registryDependencies": [
-        "button",
-        "card",
-        "input",
-        "label",
-        "text",
-        "separator",
-        "switch",
-        "tabs",
-        "avatar",
-        "textarea",
-        "select"
+        "https://wireframe-ui.vercel.app/r/button.json",
+        "https://wireframe-ui.vercel.app/r/card.json",
+        "https://wireframe-ui.vercel.app/r/input.json",
+        "https://wireframe-ui.vercel.app/r/label.json",
+        "https://wireframe-ui.vercel.app/r/text.json",
+        "https://wireframe-ui.vercel.app/r/separator.json",
+        "https://wireframe-ui.vercel.app/r/switch.json",
+        "https://wireframe-ui.vercel.app/r/tabs.json",
+        "https://wireframe-ui.vercel.app/r/avatar.json",
+        "https://wireframe-ui.vercel.app/r/textarea.json",
+        "https://wireframe-ui.vercel.app/r/select.json"
       ],
       "files": [
         {

@@ -26,8 +26,7 @@ const alertVariants = cva(
  * Displays a callout for user attention with optional icon and variant styles.
  */
 export interface AlertProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof alertVariants> {
+  extends React.ComponentProps<'div'>, VariantProps<typeof alertVariants> {
   /**
    * Visual style variant
    * @default 'default'
@@ -50,7 +49,7 @@ function Alert({ className, variant, ...props }: AlertProps) {
  * Props for the AlertTitle component.
  * Displays the alert's main heading.
  */
-export interface AlertTitleProps extends React.ComponentProps<'div'> {}
+export type AlertTitleProps = React.ComponentProps<'div'>
 
 function AlertTitle({ className, ...props }: AlertTitleProps) {
   return (
@@ -62,7 +61,7 @@ function AlertTitle({ className, ...props }: AlertTitleProps) {
  * Props for the AlertDescription component.
  * Displays supporting text below the alert title.
  */
-export interface AlertDescriptionProps extends React.ComponentProps<'div'> {}
+export type AlertDescriptionProps = React.ComponentProps<'div'>
 
 function AlertDescription({ className, ...props }: AlertDescriptionProps) {
   return (

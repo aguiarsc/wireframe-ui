@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { cn } from '@/lib/utils'
-import { MusicalNoteIcon, HandThumbUpIcon, PhotoIcon } from '@heroicons/react/24/outline'
+import { MusicalNoteIcon, VideoCameraIcon, PhotoIcon } from '@heroicons/react/24/outline'
 
 /**
  * Props for the Media component.
@@ -32,6 +34,10 @@ export interface MediaProps extends React.ComponentProps<'div'> {
    */
   loading?: boolean
   /**
+   * Optional captions track URL for video elements
+   */
+  captionsSrc?: string
+  /**
    * Callback fired when media loads successfully
    */
   onLoad?: () => void
@@ -41,19 +47,42 @@ export interface MediaProps extends React.ComponentProps<'div'> {
   onError?: () => void
 }
 
+function MediaPlaceholderIcon({ type }: { type: 'image' | 'video' | 'audio' }) {
+  if (type === 'video') {
+    return <VideoCameraIcon aria-hidden="true" className="text-muted-foreground/30 size-12" />
+  }
+  if (type === 'audio') {
+    return <MusicalNoteIcon aria-hidden="true" className="text-muted-foreground/30 size-12" />
+  }
+  return <PhotoIcon aria-hidden="true" className="text-muted-foreground/30 size-12" />
+}
+
 function Media({
   src,
   alt = 'Media',
   type = 'image',
   aspectRatio = 'video',
   loading = false,
+  captionsSrc,
   onLoad,
   onError,
   className,
   ...props
 }: MediaProps) {
-  const [mediaLoaded, setMediaLoaded] = React.useState(false)
-  const [mediaError, setMediaError] = React.useState(false)
+  const [status, setStatus] = React.useState<{
+    key: string
+    loaded: boolean
+    error: boolean
+  }>({
+    key: `${type}:${src ?? ''}`,
+    loaded: false,
+    error: false,
+  })
+
+  const currentKey = `${type}:${src ?? ''}`
+  const mediaLoaded = status.key === currentKey ? status.loaded : false
+  const mediaError = status.key === currentKey ? status.error : false
+
   const showPlaceholder = loading || !src || mediaError || !mediaLoaded
 
   const aspectRatioClasses = {
@@ -64,20 +93,14 @@ function Media({
   }
 
   const handleLoad = () => {
-    setMediaLoaded(true)
+    setStatus({ key: currentKey, loaded: true, error: false })
     onLoad?.()
   }
 
   const handleError = () => {
-    setMediaError(true)
+    setStatus({ key: currentKey, loaded: false, error: true })
     onError?.()
   }
-
-  const ImageIcon = () => <PhotoIcon className="text-muted-foreground/30 size-12" />
-
-  const VideoIcon = () => <HandThumbUpIcon className="text-muted-foreground/30 size-12" />
-
-  const AudioIcon = () => <MusicalNoteIcon className="text-muted-foreground/30 size-12" />
 
   return (
     <div
@@ -91,6 +114,7 @@ function Media({
       {...props}
     >
       {src && !mediaError && type === 'image' && (
+        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt={alt}
@@ -113,7 +137,7 @@ function Media({
             mediaLoaded ? 'opacity-100' : 'opacity-0'
           )}
         >
-          <track kind="captions" />
+          {captionsSrc && <track kind="captions" src={captionsSrc} label="Captions" />}
         </video>
       )}
       {src && !mediaError && type === 'audio' && (
@@ -132,7 +156,7 @@ function Media({
       )}
       {showPlaceholder && (
         <div className="bg-card absolute inset-0 flex items-center justify-center">
-          {type === 'image' ? <ImageIcon /> : type === 'video' ? <VideoIcon /> : <AudioIcon />}
+          <MediaPlaceholderIcon type={type} />
         </div>
       )}
     </div>

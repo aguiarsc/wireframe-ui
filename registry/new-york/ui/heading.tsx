@@ -7,7 +7,10 @@ import { cn } from '@/lib/utils'
  * Props for the Heading component.
  * Renders a Text component sized appropriately for heading levels.
  */
-export interface HeadingProps extends Omit<TextProps, 'size' | 'width'> {
+export interface HeadingProps
+  extends
+    Omit<React.ComponentProps<'h1'>, 'color'>,
+    Pick<TextProps, 'color' | 'animate' | 'emphasis' | 'truncate' | 'responsive' | 'hideOn'> {
   /**
    * Semantic heading level (affects size and width)
    * @default 1
@@ -20,39 +23,52 @@ export interface HeadingProps extends Omit<TextProps, 'size' | 'width'> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'
 }
 
-const Heading = React.forwardRef<HTMLElement, HeadingProps>(
-  ({ level = 1, as, className, ...props }, ref) => {
-    // Map heading levels to appropriate text sizes
-    const sizeMap = {
-      1: 'xl' as const,
-      2: 'lg' as const,
-      3: 'lg' as const,
-      4: 'base' as const,
-      5: 'sm' as const,
-      6: 'sm' as const,
-    }
+const HEADING_SIZE_MAP = {
+  1: 'xl',
+  2: 'lg',
+  3: 'lg',
+  4: 'base',
+  5: 'sm',
+  6: 'sm',
+} as const
 
-    // Map heading levels to appropriate widths
-    const widthMap = {
-      1: 'lg' as const,
-      2: 'lg' as const,
-      3: 'md' as const,
-      4: 'md' as const,
-      5: 'sm' as const,
-      6: 'sm' as const,
-    }
+const HEADING_WIDTH_MAP = {
+  1: 'lg',
+  2: 'lg',
+  3: 'md',
+  4: 'md',
+  5: 'sm',
+  6: 'sm',
+} as const
 
-    // Use the 'as' prop if provided, otherwise default to the semantic heading tag
-    const Component = (as || `h${level}`) as React.ElementType
+function Heading({
+  level = 1,
+  as,
+  color,
+  animate,
+  emphasis,
+  truncate,
+  responsive,
+  hideOn,
+  className,
+  ...props
+}: HeadingProps) {
+  const Component = (as || `h${level}`) as React.ElementType
 
-    return (
-      <Component ref={ref} className={cn(className)}>
-        <Text size={sizeMap[level]} width={widthMap[level]} {...props} />
-      </Component>
-    )
-  }
-)
-
-Heading.displayName = 'Heading'
+  return (
+    <Component data-slot="heading" className={cn(className)} {...props}>
+      <Text
+        size={HEADING_SIZE_MAP[level]}
+        width={HEADING_WIDTH_MAP[level]}
+        color={color}
+        animate={animate}
+        emphasis={emphasis}
+        truncate={truncate}
+        responsive={responsive}
+        hideOn={hideOn}
+      />
+    </Component>
+  )
+}
 
 export { Heading }

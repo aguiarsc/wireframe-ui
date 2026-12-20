@@ -12,8 +12,9 @@ import { Text } from '@/registry/new-york/ui/text'
  * Props for the TooltipProvider component.
  * Provider for tooltip configuration.
  */
-export interface TooltipProviderProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Provider> {
+export interface TooltipProviderProps extends React.ComponentProps<
+  typeof TooltipPrimitive.Provider
+> {
   /**
    * Delay before showing the tooltip (in milliseconds)
    * @default 0
@@ -62,8 +63,7 @@ function Tooltip({ ...props }: TooltipProps) {
  * Props for the TooltipTrigger component.
  * Element that triggers the tooltip on hover or focus.
  */
-export interface TooltipTriggerProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Trigger> {}
+export type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>
 
 function TooltipTrigger({ ...props }: TooltipTriggerProps) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
@@ -73,8 +73,7 @@ function TooltipTrigger({ ...props }: TooltipTriggerProps) {
  * Props for the TooltipContent component.
  * Container for the tooltip's content.
  */
-export interface TooltipContentProps
-  extends React.ComponentProps<typeof TooltipPrimitive.Content> {
+export interface TooltipContentProps extends React.ComponentProps<typeof TooltipPrimitive.Content> {
   /**
    * Distance from the trigger element
    * @default 0

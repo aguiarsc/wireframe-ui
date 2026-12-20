@@ -13,6 +13,7 @@ This repository contains the wireframe-ui component library and documentation si
 - I use [pnpm](https://pnpm.io) for package management.
 - I use [Next.js](https://nextjs.org) for the documentation site.
 - I use [Tailwind CSS](https://tailwindcss.com) for styling.
+- I use [Vitest](https://vitest.dev) and React Testing Library for tests.
 
 ## Structure
 
@@ -21,62 +22,44 @@ This repository is structured as follows:
 ```
 wireframe-ui
 ├── app
-│   ├── page.tsx          # Component documentation
-│   └── showcase          # Showcase blocks
-├── components
-│   ├── icons             # Animated icons for docs
-│   └── ...               # Site components
+│   ├── page.tsx          # Landing page
+│   ├── components/       # Component catalog & previews
+│   ├── blocks/           # Pre-built wireframe blocks showcase
+│   ├── docs/             # Installation & quick-start documentation
+│   ├── comparison/       # Comparison with shadcn/ui Skeleton
+│   └── migration/        # Wireframe-to-production migration guide
+├── components            # Site UI components
+├── hooks                 # Shared React hooks (including use-mobile)
 ├── registry
 │   └── new-york
-│       ├── ui            # Wireframe components
-│       └── lib           # Utilities
-│       └── icons         # Animated icons dependant to wireframe components
-└── public
-    └── r                 # Component registry JSON
+│       ├── ui            # Wireframe UI components (45)
+│       ├── blocks        # Pre-built wireframe blocks (9)
+│       └── lib           # CSS utilities, types, and responsive helpers
+├── public
+│   ├── llms.txt          # AI-friendly documentation
+│   └── r                 # Built shadcn registry JSON files
+└── tests                 # Vitest + React Testing Library test suite
 ```
 
-| Path                     | Description                                    |
-| ------------------------ | ---------------------------------------------- |
-| `app`                    | The Next.js application for the website.       |
-| `components`             | The React components for the website.          |
-| `registry/new-york/ui`   | The wireframe UI components.                   |
-| `registry/new-york/lib`  | Utilities for wireframe components.            |
-| `registry/new-york/icons`| Animated icons dependant to wireframe components.|
-| `public/r`               | The registry JSON files for the components.    |
+| Path                       | Description                                    |
+| -------------------------- | ---------------------------------------------- |
+| `app`                      | The Next.js application for the website.       |
+| `components`               | The React components for the website.          |
+| `hooks`                    | Shared hooks (`use-mobile`, `use-component-search`). |
+| `registry/new-york/ui`     | The wireframe UI components.                   |
+| `registry/new-york/blocks` | Pre-built wireframe block compositions.        |
+| `registry/new-york/lib`    | CSS, types, and responsive helpers.            |
+| `public/r`                 | Built registry JSON files for the shadcn CLI.  |
 
 ## Development
 
-### Fork this repo
-
-You can fork this repo by clicking the fork button in the top right corner of this page.
-
-### Clone on your local machine
+### Fork & Clone
 
 ```bash
 git clone https://github.com/your-username/wireframe-ui.git
-```
-
-### Navigate to project directory
-
-```bash
 cd wireframe-ui
-```
-
-### Create a new Branch
-
-```bash
 git checkout -b my-new-branch
-```
-
-### Install dependencies
-
-```bash
 pnpm install
-```
-
-### Run the development server
-
-```bash
 pnpm dev
 ```
 
@@ -84,45 +67,40 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Components
 
-I use a registry system for developing components. You can find the source code for the components under `registry/new-york/ui`.
+You can find the source code for the components under `registry/new-york/ui` and blocks under `registry/new-york/blocks`.
 
 When adding or modifying components, please ensure that:
 
-1. You update the component in `registry/new-york/ui`.
-2. You update the documentation in `app/page.tsx`.
-3. You run `pnpm registry:build` to update the registry.
-4. You run `pnpm validate:registry` to validate the registry.
+1. You update the component in `registry/new-york/ui` (or block in `registry/new-york/blocks`).
+2. You register/update it in `registry.json`.
+3. You update the documentation preview in `app/components/page.tsx` (or `app/blocks/page.tsx`), `components/search-command.tsx`, and `public/llms.txt`.
+4. You run `pnpm registry:build` to regenerate `public/r/*.json`.
+5. You run `pnpm validate` to validate the registry and TypeScript types.
 
 ## Commit Convention
 
-Before you create a Pull Request, please check whether your commits comply with the commit conventions used in this repository.
+We follow [Conventional Commits](https://www.conventionalcommits.org/) (`type(scope): message`), enforced via Commitlint:
 
-When you create a commit we kindly ask you to follow the convention `category(scope): message` in your commit message while using one of the following categories:
+- `feat`: new features or components
+- `fix`: bug fixes
+- `refactor`: code changes that neither fix a bug nor add a feature
+- `docs`: documentation-only changes
+- `style`: formatting or styling changes
+- `perf`: performance improvements
+- `test`: adding or updating tests
+- `chore`: tooling, CI, or dependency maintenance
 
-- `feat`: all changes that introduce completely new code or new features
-- `fix`: changes that fix a bug (ideally you will additionally reference an issue if present)
-- `refactor`: any code related change that is not a fix nor a feature
-- `docs`: changing existing or creating new documentation (i.e. README, docs for usage)
-- `style`: changes that do not affect the meaning of the code (white-space, formatting, etc)
-- `perf`: changes that improve performance
-- `test`: all changes regarding tests (adding new tests or changing existing ones)
-- `chore`: all changes to the repository that do not fit into any of the above categories
+Example: `feat(components): add new wireframe text component`
 
-e.g. `feat(components): add new wireframe text component`
+## Testing & Verification
 
-If you are interested in the detailed specification you can visit https://www.conventionalcommits.org/
-
-## Requests for new components
-
-If you have a request for a new component, please open an issue on GitHub. I'll be happy to help you out.
-
-## Testing
-
-Please ensure that your changes pass linting and type checking:
+Before opening a pull request, please ensure all checks pass:
 
 ```bash
 pnpm lint
+pnpm format:check
 pnpm type-check
+pnpm validate:registry
+pnpm test
+pnpm build
 ```
-
-Please ensure that the tests are passing when submitting a pull request. If you are adding new features, please include tests.

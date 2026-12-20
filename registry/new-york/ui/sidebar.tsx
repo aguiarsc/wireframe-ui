@@ -464,7 +464,7 @@ const sidebarMenuButtonVariants = cva(
       variant: {
         default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         outline:
-          'bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]',
+          'bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]',
       },
       size: {
         default: 'h-8 text-sm',
@@ -587,11 +587,16 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<'div'> & {
   showIcon?: boolean
 }) {
-  // Random width between 50 to 90%.
-  const widthVariants = ['md', 'lg', 'xl'] as const
+  // Deterministic SSR-safe width derived from React useId
+  const id = React.useId()
   const width = React.useMemo(() => {
-    return widthVariants[Math.floor(Math.random() * widthVariants.length)]
-  }, [])
+    const widthVariants = ['md', 'lg', 'xl'] as const
+    let hash = 0
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash * 31 + id.charCodeAt(i)) >>> 0
+    }
+    return widthVariants[hash % widthVariants.length]
+  }, [id])
 
   return (
     <div
@@ -684,10 +689,10 @@ function SidebarMenuButtonWireframe({
   showIcon = false,
   className,
   ...props
-}: Omit<React.ComponentProps<'button'>, 'children'> & {
+}: Omit<React.ComponentProps<typeof SidebarMenuButton>, 'children'> & {
   width?: 'xs' | 'sm' | 'md' | 'lg'
   showIcon?: boolean
-} & VariantProps<typeof sidebarMenuButtonVariants>) {
+}) {
   return (
     <SidebarMenuButton className={className} {...props}>
       {showIcon && <div className="wireframe-block size-4" />}

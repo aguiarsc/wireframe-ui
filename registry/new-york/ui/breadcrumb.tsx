@@ -2,14 +2,13 @@ import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
 import { cn } from '@/lib/utils'
-import { ChevronRightIcon } from '@heroicons/react/24/outline'
-import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline'
+import { ChevronRightIcon, EllipsisHorizontalIcon } from '@heroicons/react/24/outline'
 
 /**
  * Props for the Breadcrumb component.
  * Displays the path to the current resource using a hierarchy of links.
  */
-export interface BreadcrumbProps extends React.ComponentProps<'nav'> {}
+export type BreadcrumbProps = React.ComponentProps<'nav'>
 
 function Breadcrumb({ ...props }: BreadcrumbProps) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
@@ -19,7 +18,7 @@ function Breadcrumb({ ...props }: BreadcrumbProps) {
  * Props for the BreadcrumbList component.
  * Ordered list container for breadcrumb items.
  */
-export interface BreadcrumbListProps extends React.ComponentProps<'ol'> {}
+export type BreadcrumbListProps = React.ComponentProps<'ol'>
 
 function BreadcrumbList({ className, ...props }: BreadcrumbListProps) {
   return (
@@ -38,7 +37,7 @@ function BreadcrumbList({ className, ...props }: BreadcrumbListProps) {
  * Props for the BreadcrumbItem component.
  * Individual item in the breadcrumb navigation.
  */
-export interface BreadcrumbItemProps extends React.ComponentProps<'li'> {}
+export type BreadcrumbItemProps = React.ComponentProps<'li'>
 
 function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps) {
   return (
@@ -79,7 +78,7 @@ function BreadcrumbLink({ asChild, className, ...props }: BreadcrumbLinkProps) {
  * Props for the BreadcrumbPage component.
  * Current page indicator (non-clickable) in the breadcrumb.
  */
-export interface BreadcrumbPageProps extends React.ComponentProps<'span'> {}
+export type BreadcrumbPageProps = React.ComponentProps<'span'>
 
 function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps) {
   return (
@@ -98,7 +97,7 @@ function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps) {
  * Props for the BreadcrumbSeparator component.
  * Visual separator between breadcrumb items.
  */
-export interface BreadcrumbSeparatorProps extends React.ComponentProps<'li'> {}
+export type BreadcrumbSeparatorProps = React.ComponentProps<'li'>
 
 function BreadcrumbSeparator({ children, className, ...props }: BreadcrumbSeparatorProps) {
   return (
@@ -109,7 +108,7 @@ function BreadcrumbSeparator({ children, className, ...props }: BreadcrumbSepara
       className={cn('[&>svg]:size-3.5', className)}
       {...props}
     >
-      {children ?? <ChevronRightIcon />}
+      {children ?? <ChevronRightIcon aria-hidden="true" />}
     </li>
   )
 }
@@ -118,18 +117,17 @@ function BreadcrumbSeparator({ children, className, ...props }: BreadcrumbSepara
  * Props for the BreadcrumbEllipsis component.
  * Ellipsis indicator for collapsed breadcrumb items.
  */
-export interface BreadcrumbEllipsisProps extends React.ComponentProps<'span'> {}
+export type BreadcrumbEllipsisProps = React.ComponentProps<'span'>
 
 function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps) {
   return (
     <span
       data-slot="breadcrumb-ellipsis"
       role="presentation"
-      aria-hidden="true"
       className={cn('flex size-9 items-center justify-center', className)}
       {...props}
     >
-      <EllipsisHorizontalIcon />
+      <EllipsisHorizontalIcon aria-hidden="true" className="size-4" />
       <span className="sr-only">More</span>
     </span>
   )

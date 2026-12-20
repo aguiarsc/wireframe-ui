@@ -5,10 +5,9 @@ import * as MenubarPrimitive from '@radix-ui/react-menubar'
 
 import { cn } from '@/lib/utils'
 import { CheckIcon, ChevronRightIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
-import { ArrowPathIcon } from '@heroicons/react/24/outline'
 import { Text } from '@/registry/new-york/ui/text'
 
-export interface MenubarProps extends React.ComponentProps<typeof MenubarPrimitive.Root> {}
+export type MenubarProps = React.ComponentProps<typeof MenubarPrimitive.Root>
 
 function Menubar({ className, ...props }: MenubarProps) {
   return (
@@ -23,33 +22,31 @@ function Menubar({ className, ...props }: MenubarProps) {
   )
 }
 
-export interface MenubarMenuProps extends React.ComponentProps<typeof MenubarPrimitive.Menu> {}
+export type MenubarMenuProps = React.ComponentProps<typeof MenubarPrimitive.Menu>
 
 function MenubarMenu({ ...props }: MenubarMenuProps) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />
 }
 
-export interface MenubarGroupProps extends React.ComponentProps<typeof MenubarPrimitive.Group> {}
+export type MenubarGroupProps = React.ComponentProps<typeof MenubarPrimitive.Group>
 
 function MenubarGroup({ ...props }: MenubarGroupProps) {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />
 }
 
-export interface MenubarPortalProps extends React.ComponentProps<typeof MenubarPrimitive.Portal> {}
+export type MenubarPortalProps = React.ComponentProps<typeof MenubarPrimitive.Portal>
 
 function MenubarPortal({ ...props }: MenubarPortalProps) {
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />
 }
 
-export interface MenubarRadioGroupProps
-  extends React.ComponentProps<typeof MenubarPrimitive.RadioGroup> {}
+export type MenubarRadioGroupProps = React.ComponentProps<typeof MenubarPrimitive.RadioGroup>
 
 function MenubarRadioGroup({ ...props }: MenubarRadioGroupProps) {
   return <MenubarPrimitive.RadioGroup data-slot="menubar-radio-group" {...props} />
 }
 
-export interface MenubarTriggerProps
-  extends React.ComponentProps<typeof MenubarPrimitive.Trigger> {}
+export type MenubarTriggerProps = React.ComponentProps<typeof MenubarPrimitive.Trigger>
 
 function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
   return (
@@ -64,8 +61,7 @@ function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
   )
 }
 
-export interface MenubarContentProps
-  extends React.ComponentProps<typeof MenubarPrimitive.Content> {}
+export type MenubarContentProps = React.ComponentProps<typeof MenubarPrimitive.Content>
 
 function MenubarContent({
   className,
@@ -103,7 +99,7 @@ function MenubarItem({ className, inset, variant = 'default', ...props }: Menuba
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -111,8 +107,7 @@ function MenubarItem({ className, inset, variant = 'default', ...props }: Menuba
   )
 }
 
-export interface MenubarCheckboxItemProps
-  extends React.ComponentProps<typeof MenubarPrimitive.CheckboxItem> {}
+export type MenubarCheckboxItemProps = React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>
 
 function MenubarCheckboxItem({ className, children, checked, ...props }: MenubarCheckboxItemProps) {
   return (
@@ -127,7 +122,7 @@ function MenubarCheckboxItem({ className, children, checked, ...props }: Menubar
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CheckIcon className="size-6" />
+          <CheckIcon aria-hidden="true" className="size-4" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -135,8 +130,7 @@ function MenubarCheckboxItem({ className, children, checked, ...props }: Menubar
   )
 }
 
-export interface MenubarRadioItemProps
-  extends React.ComponentProps<typeof MenubarPrimitive.RadioItem> {}
+export type MenubarRadioItemProps = React.ComponentProps<typeof MenubarPrimitive.RadioItem>
 
 function MenubarRadioItem({ className, children, ...props }: MenubarRadioItemProps) {
   return (
@@ -150,7 +144,7 @@ function MenubarRadioItem({ className, children, ...props }: MenubarRadioItemPro
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <ArrowPathIcon className="size-6 fill-current" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-current" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -173,8 +167,7 @@ function MenubarLabel({ className, inset, ...props }: MenubarLabelProps) {
   )
 }
 
-export interface MenubarSeparatorProps
-  extends React.ComponentProps<typeof MenubarPrimitive.Separator> {}
+export type MenubarSeparatorProps = React.ComponentProps<typeof MenubarPrimitive.Separator>
 
 function MenubarSeparator({ className, ...props }: MenubarSeparatorProps) {
   return (
@@ -186,7 +179,7 @@ function MenubarSeparator({ className, ...props }: MenubarSeparatorProps) {
   )
 }
 
-export interface MenubarShortcutProps extends React.ComponentProps<'span'> {}
+export type MenubarShortcutProps = React.ComponentProps<'span'>
 
 function MenubarShortcut({ className, ...props }: MenubarShortcutProps) {
   return (
@@ -198,14 +191,15 @@ function MenubarShortcut({ className, ...props }: MenubarShortcutProps) {
   )
 }
 
-export interface MenubarSubProps extends React.ComponentProps<typeof MenubarPrimitive.Sub> {}
+export type MenubarSubProps = React.ComponentProps<typeof MenubarPrimitive.Sub>
 
 function MenubarSub({ ...props }: MenubarSubProps) {
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />
 }
 
-export interface MenubarSubTriggerProps
-  extends React.ComponentProps<typeof MenubarPrimitive.SubTrigger> {
+export interface MenubarSubTriggerProps extends React.ComponentProps<
+  typeof MenubarPrimitive.SubTrigger
+> {
   inset?: boolean
 }
 
@@ -226,8 +220,7 @@ function MenubarSubTrigger({ className, inset, children, ...props }: MenubarSubT
   )
 }
 
-export interface MenubarSubContentProps
-  extends React.ComponentProps<typeof MenubarPrimitive.SubContent> {}
+export type MenubarSubContentProps = React.ComponentProps<typeof MenubarPrimitive.SubContent>
 
 function MenubarSubContent({ className, ...props }: MenubarSubContentProps) {
   return (

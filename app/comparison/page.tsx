@@ -1,5 +1,4 @@
-'use client'
-
+import type { Metadata } from 'next'
 import { SiteNav } from '@/components/site-nav'
 import {
   Card,
@@ -11,11 +10,20 @@ import {
 import { Badge } from '@/registry/new-york/ui/badge'
 import { CheckIcon, XMarkIcon as XIcon } from '@heroicons/react/24/outline'
 
+export const metadata: Metadata = {
+  title: 'Comparison',
+  description:
+    'Honest technical comparison between wireframe-ui and shadcn/ui Skeleton: when to use each tool.',
+  alternates: {
+    canonical: '/comparison',
+  },
+}
+
 export default function ComparisonPage() {
   return (
     <>
       <SiteNav />
-      <div className="container mx-auto max-w-6xl space-y-12 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12 lg:px-8">
+      <main className="container mx-auto max-w-6xl space-y-12 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12 lg:px-8">
         {/* Hero Section */}
         <section className="space-y-3 text-center sm:space-y-4">
           <Badge variant="outline" className="mx-auto">
@@ -28,7 +36,7 @@ export default function ComparisonPage() {
         </section>
 
         {/* Core Difference */}
-        <section id="core-difference" className="space-y-4 sm:space-y-6 scroll-mt-20">
+        <section id="core-difference" className="scroll-mt-20 space-y-4 sm:space-y-6">
           <div className="space-y-2">
             <h2 className="text-xl font-bold sm:text-2xl">Core Difference</h2>
             <p className="text-muted-foreground text-sm sm:text-base">
@@ -82,7 +90,7 @@ export default function ComparisonPage() {
         </section>
 
         {/* Feature Comparison */}
-        <section id="feature-comparison" className="space-y-4 sm:space-y-6 scroll-mt-20">
+        <section id="feature-comparison" className="scroll-mt-20 space-y-4 sm:space-y-6">
           <div className="space-y-2">
             <h2 className="text-xl font-bold sm:text-2xl">Feature Comparison</h2>
             <p className="text-muted-foreground text-sm sm:text-base">
@@ -117,7 +125,7 @@ export default function ComparisonPage() {
                     1 component
                   </td>
                   <td className="text-muted-foreground p-2 text-xs sm:p-4 sm:text-sm">
-                    10+ semantic components
+                    45 wireframe components + 9 blocks
                   </td>
                 </tr>
                 <tr>
@@ -153,7 +161,7 @@ export default function ComparisonPage() {
         </section>
 
         {/* When to Use What */}
-        <section id="decision-framework" className="space-y-4 sm:space-y-6 scroll-mt-20">
+        <section id="decision-framework" className="scroll-mt-20 space-y-4 sm:space-y-6">
           <div className="space-y-2">
             <h2 className="text-xl font-bold sm:text-2xl">Decision Framework</h2>
             <p className="text-muted-foreground text-sm sm:text-base">
@@ -231,7 +239,7 @@ export default function ComparisonPage() {
         </section>
 
         {/* Honest Limitations */}
-        <section id="honest-assessment" className="space-y-4 sm:space-y-6 scroll-mt-20">
+        <section id="honest-assessment" className="scroll-mt-20 space-y-4 sm:space-y-6">
           <div className="space-y-2">
             <h2 className="text-xl font-bold sm:text-2xl">Honest Assessment</h2>
             <p className="text-muted-foreground text-sm sm:text-base">Every tool has trade-offs</p>
@@ -282,7 +290,7 @@ export default function ComparisonPage() {
           </p>
           <p>We acknowledge shadcn/ui Skeleton is excellent at what it does.</p>
         </section>
-      </div>
+      </main>
     </>
   )
 }

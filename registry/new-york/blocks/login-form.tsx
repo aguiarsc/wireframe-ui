@@ -28,54 +28,60 @@ export function LoginForm() {
             <Text width="lg" color="muted" />
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">
-              <Text width="xs" />
-            </Label>
-            <Input
-              id="email"
-              variant="wireframe"
-              skeletonIcon={<EnvelopeIcon className="text-muted-foreground" />}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">
-              <Text width="xs" />
-            </Label>
-            <Input
-              id="password"
-              variant="wireframe"
-              skeletonIcon={<LockClosedIcon className="text-muted-foreground" />}
-            />
-          </div>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Checkbox id="remember" />
-              <Label htmlFor="remember" className="cursor-pointer">
-                <Text width="sm" size="sm" />
+        <CardContent>
+          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <div className="space-y-2">
+              <Label htmlFor="login-email">
+                <Text width="xs" />
               </Label>
+              <Input
+                id="login-email"
+                type="email"
+                variant="wireframe"
+                skeletonIcon={
+                  <EnvelopeIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                }
+              />
             </div>
-            <Button variant="link" className="h-auto p-0">
-              <Text width="xs" size="sm" />
+            <div className="space-y-2">
+              <Label htmlFor="login-password">
+                <Text width="xs" />
+              </Label>
+              <Input
+                id="login-password"
+                type="password"
+                variant="wireframe"
+                skeletonIcon={
+                  <LockClosedIcon aria-hidden="true" className="text-muted-foreground size-4" />
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Checkbox id="login-remember" />
+                <Label htmlFor="login-remember" className="cursor-pointer">
+                  <Text width="sm" size="sm" />
+                </Label>
+              </div>
+              <Button type="button" variant="link" className="h-auto p-0">
+                <Text width="xs" size="sm" />
+              </Button>
+            </div>
+            <Button type="submit" className="w-full">
+              <Text width="sm" />
             </Button>
-          </div>
-          <Button className="w-full">
-            <Text width="sm" />
-          </Button>
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
+            <div className="py-1">
               <Separator />
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="outline">
-              <Text width="xs" />
-            </Button>
-            <Button variant="outline">
-              <Text width="xs" />
-            </Button>
-          </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="outline">
+                <Text width="xs" />
+              </Button>
+              <Button type="button" variant="outline">
+                <Text width="xs" />
+              </Button>
+            </div>
+          </form>
         </CardContent>
       </Card>
     </div>

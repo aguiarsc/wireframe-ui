@@ -4,37 +4,11 @@ https://magicui.design/docs/components/animated-theme-toggler
 
 'use client'
 
-import { useCallback, useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
 import { SunIcon, MoonIcon } from '@heroicons/react/24/outline'
-
-// Wrapper component to provide animation interface for theme icons
-const ThemeIcon = forwardRef<
-  { startAnimation: () => void; stopAnimation: () => void },
-  { isDark: boolean; className?: string }
->(({ isDark, className }, ref) => {
-  const [isAnimating, setIsAnimating] = useState(false)
-
-  useImperativeHandle(ref, () => ({
-    startAnimation: () => setIsAnimating(true),
-    stopAnimation: () => setIsAnimating(false),
-  }))
-
-  const Icon = isDark ? MoonIcon : SunIcon
-
-  return (
-    <Icon
-      className={cn(
-        'size-5 transition-transform duration-300',
-        isAnimating && 'scale-110 rotate-180',
-        className
-      )}
-    />
-  )
-})
-
-ThemeIcon.displayName = 'ThemeIcon'
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<'button'> {
   duration?: number
@@ -45,39 +19,54 @@ export const AnimatedThemeToggler = ({
   duration = 400,
   ...props
 }: AnimatedThemeTogglerProps) => {
-  const [isDark, setIsDark] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+  const [isAnimating, setIsAnimating] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const iconRef = useRef<{ startAnimation: () => void; stopAnimation: () => void } | null>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const isDark = resolvedTheme !== 'light'
 
   useEffect(() => {
-    const updateTheme = () => {
-      setIsDark(document.documentElement.classList.contains('dark'))
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current)
+      }
     }
-
-    updateTheme()
-
-    const observer = new MutationObserver(updateTheme)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    })
-
-    return () => observer.disconnect()
   }, [])
 
   const toggleTheme = useCallback(async () => {
-    if (!buttonRef.current) return
+    const nextTheme = isDark ? 'light' : 'dark'
 
-    iconRef.current?.startAnimation()
+    const prefersReducedMotion =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    await document.startViewTransition(() => {
+    if (!prefersReducedMotion) {
+      setIsAnimating(true)
+      if (timerRef.current) clearTimeout(timerRef.current)
+      timerRef.current = setTimeout(() => setIsAnimating(false), 600)
+    }
+
+    const canUseViewTransition =
+      !prefersReducedMotion &&
+      typeof document !== 'undefined' &&
+      'startViewTransition' in document &&
+      typeof document.startViewTransition === 'function' &&
+      buttonRef.current !== null
+
+    if (!canUseViewTransition) {
+      setTheme(nextTheme)
+      return
+    }
+
+    const transition = document.startViewTransition(() => {
       flushSync(() => {
-        const newTheme = !isDark
-        setIsDark(newTheme)
-        document.documentElement.classList.toggle('dark')
-        localStorage.setItem('theme', newTheme ? 'dark' : 'light')
+        setTheme(nextTheme)
       })
-    }).ready
+    })
+
+    await transition.ready
+
+    if (!buttonRef.current) return
 
     const { top, left, width, height } = buttonRef.current.getBoundingClientRect()
     const x = left + width / 2
@@ -97,15 +86,30 @@ export const AnimatedThemeToggler = ({
         pseudoElement: '::view-transition-new(root)',
       }
     )
-
-    setTimeout(() => {
-      iconRef.current?.stopAnimation()
-    }, 600)
-  }, [isDark, duration])
+  }, [isDark, duration, setTheme])
 
   return (
-    <button ref={buttonRef} onClick={toggleTheme} className={cn(className)} {...props}>
-      <ThemeIcon ref={iconRef} isDark={isDark} />
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={toggleTheme}
+      className={cn(className)}
+      {...props}
+    >
+      <MoonIcon
+        aria-hidden="true"
+        className={cn(
+          'hidden size-5 transition-transform duration-300 dark:block',
+          isAnimating && 'scale-110 rotate-180'
+        )}
+      />
+      <SunIcon
+        aria-hidden="true"
+        className={cn(
+          'block size-5 transition-transform duration-300 dark:hidden',
+          isAnimating && 'scale-110 rotate-180'
+        )}
+      />
       <span className="sr-only">Toggle theme</span>
     </button>
   )

@@ -15,7 +15,7 @@ const badgeVariants = cva(
         secondary:
           'border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/80',
         destructive:
-          'border-transparent bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
+          'border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
         outline:
           'text-foreground border-input [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
       },
@@ -31,8 +31,7 @@ const badgeVariants = cva(
  * Displays a badge with multiple variant styles.
  */
 export interface BadgeProps
-  extends React.ComponentProps<'span'>,
-    VariantProps<typeof badgeVariants> {
+  extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {
   /**
    * Visual style variant
    * @default 'default'
@@ -82,7 +81,11 @@ function BadgeWireframe({
 }: BadgeWireframeProps) {
   return (
     <Badge variant={variant} className={className} {...props}>
-      {icon || <CheckIcon className="text-muted-foreground" />}
+      {icon !== undefined ? (
+        icon
+      ) : (
+        <CheckIcon aria-hidden="true" className="text-muted-foreground" />
+      )}
       <Text width={width} />
     </Badge>
   )

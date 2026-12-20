@@ -20,7 +20,7 @@ function Accordion(props: AccordionProps) {
  * Props for the AccordionItem component.
  * Individual collapsible section within an Accordion.
  */
-export interface AccordionItemProps extends React.ComponentProps<typeof AccordionPrimitive.Item> {}
+export type AccordionItemProps = React.ComponentProps<typeof AccordionPrimitive.Item>
 
 function AccordionItem({ className, ...props }: AccordionItemProps) {
   return (
@@ -36,8 +36,7 @@ function AccordionItem({ className, ...props }: AccordionItemProps) {
  * Props for the AccordionTrigger component.
  * Button that toggles the accordion item's expanded state.
  */
-export interface AccordionTriggerProps
-  extends React.ComponentProps<typeof AccordionPrimitive.Trigger> {}
+export type AccordionTriggerProps = React.ComponentProps<typeof AccordionPrimitive.Trigger>
 
 function AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {
   return (
@@ -45,13 +44,16 @@ function AccordionTrigger({ className, children, ...props }: AccordionTriggerPro
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'flex flex-1 items-center gap-3 px-4 py-4 text-left text-sm font-medium transition-all outline-none disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>div>div]:rotate-180',
+          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-center gap-3 rounded-lg px-4 py-4 text-left text-sm font-medium outline-hidden transition-all focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>div>svg]:rotate-180',
           className
         )}
         {...props}
       >
         <div className="flex size-4 shrink-0 items-center justify-center">
-          <ChevronDownIcon className="text-muted-foreground transition-transform duration-200" />
+          <ChevronDownIcon
+            aria-hidden="true"
+            className="text-muted-foreground size-4 transition-transform duration-200"
+          />
         </div>
         {children}
       </AccordionPrimitive.Trigger>
@@ -63,8 +65,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionTriggerPro
  * Props for the AccordionContent component.
  * Collapsible content area of an accordion item.
  */
-export interface AccordionContentProps
-  extends React.ComponentProps<typeof AccordionPrimitive.Content> {}
+export type AccordionContentProps = React.ComponentProps<typeof AccordionPrimitive.Content>
 
 function AccordionContent({ className, children, ...props }: AccordionContentProps) {
   return (

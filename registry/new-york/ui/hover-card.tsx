@@ -45,8 +45,7 @@ function HoverCard({ ...props }: HoverCardProps) {
  * Props for the HoverCardTrigger component.
  * Element that triggers the hover card on hover.
  */
-export interface HoverCardTriggerProps
-  extends React.ComponentProps<typeof HoverCardPrimitive.Trigger> {}
+export type HoverCardTriggerProps = React.ComponentProps<typeof HoverCardPrimitive.Trigger>
 
 function HoverCardTrigger({ ...props }: HoverCardTriggerProps) {
   return <HoverCardPrimitive.Trigger data-slot="hover-card-trigger" {...props} />
@@ -56,8 +55,9 @@ function HoverCardTrigger({ ...props }: HoverCardTriggerProps) {
  * Props for the HoverCardContent component.
  * Container for the hover card's content.
  */
-export interface HoverCardContentProps
-  extends React.ComponentProps<typeof HoverCardPrimitive.Content> {
+export interface HoverCardContentProps extends React.ComponentProps<
+  typeof HoverCardPrimitive.Content
+> {
   /**
    * Alignment relative to the trigger
    * @default 'center'

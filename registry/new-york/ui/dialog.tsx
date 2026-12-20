@@ -35,25 +35,25 @@ function Dialog({ ...props }: DialogProps) {
  * Props for the DialogTrigger component.
  * Button that opens the dialog.
  */
-export interface DialogTriggerProps extends React.ComponentProps<typeof DialogPrimitive.Trigger> {}
+export type DialogTriggerProps = React.ComponentProps<typeof DialogPrimitive.Trigger>
 
 function DialogTrigger({ ...props }: DialogTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
-export interface DialogPortalProps extends React.ComponentProps<typeof DialogPrimitive.Portal> {}
+export type DialogPortalProps = React.ComponentProps<typeof DialogPrimitive.Portal>
 
 function DialogPortal({ ...props }: DialogPortalProps) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
-export interface DialogCloseProps extends React.ComponentProps<typeof DialogPrimitive.Close> {}
+export type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>
 
 function DialogClose({ ...props }: DialogCloseProps) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-export interface DialogOverlayProps extends React.ComponentProps<typeof DialogPrimitive.Overlay> {}
+export type DialogOverlayProps = React.ComponentProps<typeof DialogPrimitive.Overlay>
 
 function DialogOverlay({ className, ...props }: DialogOverlayProps) {
   return (
@@ -116,7 +116,7 @@ function DialogContent({
  * Props for the DialogHeader component.
  * Container for dialog title and description.
  */
-export interface DialogHeaderProps extends React.ComponentProps<'div'> {}
+export type DialogHeaderProps = React.ComponentProps<'div'>
 
 function DialogHeader({ className, ...props }: DialogHeaderProps) {
   return (
@@ -132,7 +132,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
  * Props for the DialogFooter component.
  * Container for dialog action buttons.
  */
-export interface DialogFooterProps extends React.ComponentProps<'div'> {}
+export type DialogFooterProps = React.ComponentProps<'div'>
 
 function DialogFooter({ className, ...props }: DialogFooterProps) {
   return (
@@ -148,7 +148,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
  * Props for the DialogTitle component.
  * Accessible title for the dialog.
  */
-export interface DialogTitleProps extends React.ComponentProps<typeof DialogPrimitive.Title> {}
+export type DialogTitleProps = React.ComponentProps<typeof DialogPrimitive.Title>
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
@@ -164,8 +164,7 @@ function DialogTitle({ className, ...props }: DialogTitleProps) {
  * Props for the DialogDescription component.
  * Accessible description for the dialog.
  */
-export interface DialogDescriptionProps
-  extends React.ComponentProps<typeof DialogPrimitive.Description> {}
+export type DialogDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>
 
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   return (
@@ -211,8 +210,13 @@ function DialogWireframeExample({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">
-          {triggerIcon || <ChatBubbleLeftEllipsisIcon className="text-muted-foreground size-5" />}
+        <Button variant="outline" aria-label={triggerText || 'Open wireframe dialog'}>
+          {triggerIcon || (
+            <ChatBubbleLeftEllipsisIcon
+              aria-hidden="true"
+              className="text-muted-foreground size-5"
+            />
+          )}
           <Text width="sm" />
         </Button>
       </DialogTrigger>

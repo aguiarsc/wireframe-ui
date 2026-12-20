@@ -7,8 +7,8 @@ on:
     branches: [master, main]
 
 jobs:
-  lint:
-    name: Lint
+  quality:
+    name: Lint, Types, Registry, Tests & Build
     runs-on: ubuntu-latest
     if: github.server_url == 'https://github.com'
     steps:
@@ -17,12 +17,12 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -31,74 +31,20 @@ jobs:
       - name: Run ESLint
         run: pnpm lint
 
-  type-check:
-    name: Type Check
-    runs-on: ubuntu-latest
-    if: github.server_url == 'https://github.com'
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm format:check
 
       - name: Run TypeScript type check
         run: pnpm type-check
 
-  validate-registry:
-    name: Validate Registry
-    runs-on: ubuntu-latest
-    if: github.server_url == 'https://github.com'
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Validate registry structure
+      - name: Validate registry
         run: pnpm validate:registry
 
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    if: github.server_url == 'https://github.com'
-    steps:
-      - uses: actions/checkout@v4
+      - name: Run unit tests
+        run: pnpm test
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Security audit
+        run: pnpm audit:security
 
       - name: Build project
         run: pnpm build

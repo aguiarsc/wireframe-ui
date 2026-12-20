@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@/registry/new-york/ui/button'
 import { Text } from '@/registry/new-york/ui/text'
 import { Heading } from '@/registry/new-york/ui/heading'

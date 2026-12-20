@@ -1,10 +1,12 @@
+import * as React from 'react'
+
 import { cn } from '@/lib/utils'
 
 /**
  * Props for the Kbd component.
  * Displays keyboard shortcuts or keys with proper styling.
  */
-export interface KbdProps extends React.ComponentProps<'kbd'> {}
+export type KbdProps = React.ComponentProps<'kbd'>
 
 function Kbd({ className, ...props }: KbdProps) {
   return (
@@ -25,7 +27,7 @@ function Kbd({ className, ...props }: KbdProps) {
  * Props for the KbdGroup component.
  * Container for grouping multiple Kbd components (e.g., "Cmd + K").
  */
-export interface KbdGroupProps extends React.ComponentProps<'div'> {}
+export type KbdGroupProps = React.ComponentProps<'kbd'>
 
 function KbdGroup({ className, ...props }: KbdGroupProps) {
   return (

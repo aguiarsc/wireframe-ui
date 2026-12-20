@@ -7,7 +7,7 @@ import { Text, type TextProps } from '@/registry/new-york/ui/text'
  * Props for the Paragraph component.
  * Renders multiple Text lines to simulate paragraph content.
  */
-export interface ParagraphProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'color'> {
+export interface ParagraphProps extends Omit<React.ComponentProps<'div'>, 'color'> {
   /**
    * Number of text lines to render
    * @default 3
@@ -38,47 +38,39 @@ export interface ParagraphProps extends Omit<React.HTMLAttributes<HTMLDivElement
   spacing?: 'tight' | 'normal' | 'relaxed'
 }
 
-const Paragraph = React.forwardRef<HTMLDivElement, ParagraphProps>(
-  (
-    {
-      lines = 3,
-      lastLineWidth = 'lg',
-      size = 'base',
-      color,
-      emphasis,
-      spacing = 'normal',
-      className,
-      ...props
-    },
-    ref
-  ) => {
-    const spacingMap = {
-      tight: 'gap-1',
-      normal: 'gap-2',
-      relaxed: 'gap-3',
-    }
-
-    return (
-      <div
-        ref={ref}
-        data-slot="paragraph"
-        className={cn('flex flex-col', spacingMap[spacing], className)}
-        {...props}
-      >
-        {Array.from({ length: lines }).map((_, i) => (
-          <Text
-            key={i}
-            size={size}
-            width={i === lines - 1 ? lastLineWidth : 'full'}
-            color={color}
-            emphasis={emphasis}
-          />
-        ))}
-      </div>
-    )
+function Paragraph({
+  lines = 3,
+  lastLineWidth = 'lg',
+  size = 'base',
+  color,
+  emphasis,
+  spacing = 'normal',
+  className,
+  ...props
+}: ParagraphProps) {
+  const spacingMap = {
+    tight: 'gap-1',
+    normal: 'gap-2',
+    relaxed: 'gap-3',
   }
-)
 
-Paragraph.displayName = 'Paragraph'
+  return (
+    <div
+      data-slot="paragraph"
+      className={cn('flex flex-col', spacingMap[spacing], className)}
+      {...props}
+    >
+      {Array.from({ length: lines }).map((_, i) => (
+        <Text
+          key={i}
+          size={size}
+          width={i === lines - 1 ? lastLineWidth : 'full'}
+          color={color}
+          emphasis={emphasis}
+        />
+      ))}
+    </div>
+  )
+}
 
 export { Paragraph }

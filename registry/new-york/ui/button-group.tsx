@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -27,8 +28,7 @@ const buttonGroupVariants = cva(
  * A button group component with wireframe helper for text labels.
  */
 export interface ButtonGroupProps
-  extends React.ComponentProps<'div'>,
-    VariantProps<typeof buttonGroupVariants> {
+  extends React.ComponentProps<'div'>, VariantProps<typeof buttonGroupVariants> {
   /**
    * Orientation of the button group
    * @default 'horizontal'
