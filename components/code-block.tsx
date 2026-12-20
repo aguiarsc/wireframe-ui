@@ -18,9 +18,9 @@ export async function CodeBlock({ code, lang = 'bash', className }: CodeBlockPro
   })
 
   return (
-    <div className={cn('bg-muted/50 overflow-hidden rounded-lg border', className)}>
+    <div className={cn('bg-muted/50 w-full min-w-0 overflow-hidden rounded-lg border', className)}>
       <div
-        className="text-xs [&_pre]:m-0 [&_pre]:overflow-x-auto [&_pre]:bg-transparent! [&_pre]:p-4"
+        className="w-full min-w-0 text-xs [&_pre]:m-0 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:bg-transparent! [&_pre]:p-4"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>

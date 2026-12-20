@@ -14,7 +14,7 @@ import { Heading } from '@/registry/new-york/ui/heading'
 
 export function Pricing() {
   return (
-    <div className="container mx-auto px-4 py-8 lg:py-16">
+    <div className="container mx-auto w-full min-w-0 px-4 py-8 lg:py-16">
       <div className="mb-8 text-center lg:mb-12">
         <Badge className="mb-4">
           <Text width="xs" />
@@ -25,7 +25,7 @@ export function Pricing() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 *:min-w-0 md:grid-cols-3">
         <Card className="overflow-hidden">
           <CardHeader>
             <CardTitle>

@@ -67,10 +67,10 @@ export function SiteNav() {
             />
           </Link>
 
-          {/* Desktop Navigation - Center */}
+          {/* Desktop Navigation - Center (absolute centered on lg+, inline flex on md to prevent tablet overlap) */}
           <nav
             aria-label="Main navigation"
-            className="absolute left-1/2 hidden -translate-x-1/2 items-center md:flex"
+            className="hidden items-center md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href
@@ -124,11 +124,11 @@ export function SiteNav() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="wireframe-ui on GitHub"
-              className="text-foreground/60 hover:text-foreground/80 transition-colors"
+              className="text-foreground/60 hover:text-foreground/80 flex h-9 w-9 items-center justify-center rounded-md transition-colors"
             >
               <GithubIcon size={22} className="size-5 md:size-5.5" />
             </a>
-            <AnimatedThemeToggler className="text-foreground/60 hover:text-foreground/80 transition-colors" />
+            <AnimatedThemeToggler className="text-foreground/60 hover:text-foreground/80 flex h-9 w-9 items-center justify-center rounded-md transition-colors" />
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}

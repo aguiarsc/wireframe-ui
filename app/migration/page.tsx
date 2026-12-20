@@ -85,7 +85,7 @@ export default function MigrationPage() {
   return (
     <>
       <SiteNav />
-      <main className="container mx-auto max-w-6xl space-y-12 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12 lg:px-8">
+      <main className="container mx-auto w-full max-w-6xl min-w-0 space-y-12 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12 lg:px-8">
         {/* Hero Section */}
         <section className="space-y-3 text-center sm:space-y-4">
           <Badge variant="outline" className="mx-auto">
@@ -133,8 +133,8 @@ export default function MigrationPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full min-w-[500px]">
+          <div className="w-full min-w-0 overflow-x-auto rounded-lg border">
+            <table className="w-full min-w-[420px]">
               <thead className="bg-muted/50 border-b">
                 <tr>
                   <th className="p-2 text-left text-xs font-medium sm:p-4 sm:text-sm">Wireframe</th>
@@ -190,8 +190,8 @@ export default function MigrationPage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
-            <div className="space-y-4">
+          <div className="grid gap-4 *:min-w-0 sm:gap-6 lg:grid-cols-2">
+            <div className="min-w-0 space-y-4">
               <div className="flex items-center gap-2">
                 <Badge variant="secondary">Wireframe</Badge>
                 <span className="text-muted-foreground text-sm">Pure placeholder</span>
@@ -202,7 +202,7 @@ export default function MigrationPage() {
               </CollapsibleCode>
             </div>
 
-            <div className="space-y-4">
+            <div className="min-w-0 space-y-4">
               <div className="flex items-center gap-2">
                 <Badge>Production</Badge>
                 <span className="text-muted-foreground text-sm">Fully functional</span>

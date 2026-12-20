@@ -17,8 +17,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/new-york/ui
 
 export function RegisterForm() {
   return (
-    <div className="flex min-h-[700px] w-full items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="flex min-h-[700px] w-full min-w-0 items-center justify-center p-4">
+      <Card className="w-full max-w-md min-w-0">
         <CardHeader className="space-y-1">
           <CardTitle>
             <Text width="lg" emphasis="primary" />

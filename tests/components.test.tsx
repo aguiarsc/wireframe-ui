@@ -40,7 +40,13 @@ describe('wireframe-ui registry components', () => {
     const span = container.querySelector('[data-slot="text"]')
     expect(span).toBeInTheDocument()
     expect(span).toHaveAttribute('aria-hidden', 'true')
-    expect(span).toHaveClass('bg-muted-foreground/5', 'md:h-4', 'md:w-64', 'lg:hidden')
+    expect(span).toHaveClass(
+      'max-w-full',
+      'bg-muted-foreground/5',
+      'md:h-4',
+      'md:w-64',
+      'lg:hidden'
+    )
     expect(span).not.toHaveClass('bg-muted-foreground/20')
   })
 
@@ -110,8 +116,13 @@ describe('wireframe-ui registry components', () => {
       </>
     )
 
-    fireEvent.change(screen.getByLabelText('Wireframe input'), { target: { value: 'hello' } })
-    fireEvent.change(screen.getByLabelText('Wireframe textarea'), { target: { value: 'world' } })
+    const wfInput = screen.getByLabelText('Wireframe input')
+    const wfTextarea = screen.getByLabelText('Wireframe textarea')
+    expect(wfInput).toHaveAttribute('spellcheck', 'false')
+    expect(wfTextarea).toHaveAttribute('spellcheck', 'false')
+
+    fireEvent.change(wfInput, { target: { value: 'hello' } })
+    fireEvent.change(wfTextarea, { target: { value: 'world' } })
 
     expect(handleInput).toHaveBeenCalledTimes(1)
     expect(handleTextarea).toHaveBeenCalledTimes(1)

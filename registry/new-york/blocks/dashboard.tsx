@@ -22,7 +22,7 @@ import {
 
 export function Dashboard() {
   return (
-    <div className="container mx-auto space-y-4 p-4 lg:space-y-6 lg:p-6">
+    <div className="container mx-auto w-full min-w-0 space-y-4 p-4 lg:space-y-6 lg:p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <Text width="lg" emphasis="primary" size="lg" />
@@ -33,8 +33,8 @@ export function Dashboard() {
         </Badge>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+      <div className="grid gap-4 *:min-w-0 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               <Text width="sm" size="sm" />
@@ -52,7 +52,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               <Text width="sm" size="sm" />
@@ -70,7 +70,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               <Text width="sm" size="sm" />
@@ -88,7 +88,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               <Text width="sm" size="sm" />
@@ -107,15 +107,15 @@ export function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-7">
+      <div className="grid gap-4 *:min-w-0 lg:grid-cols-7">
         <Card className="overflow-hidden lg:col-span-4">
           <CardHeader>
             <CardTitle>
               <Text width="md" />
             </CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto pl-2">
-            <ChartWireframe variant="bar" className="h-[200px] min-w-[300px] lg:h-[300px]" />
+          <CardContent className="pl-2">
+            <ChartWireframe variant="bar" className="h-[200px] w-full lg:h-[300px]" />
           </CardContent>
         </Card>
 
@@ -125,10 +125,10 @@ export function Dashboard() {
               <Text width="sm" />
             </CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent>
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="flex min-w-[280px] items-center gap-3">
+                <div key={i} className="flex min-w-0 items-center gap-3">
                   <Avatar className="h-8 w-8 shrink-0">
                     <AvatarFallback />
                   </Avatar>
@@ -144,7 +144,7 @@ export function Dashboard() {
         </Card>
       </div>
 
-      <Card>
+      <Card className="min-w-0 overflow-hidden">
         <CardHeader>
           <CardTitle>
             <Text width="md" />

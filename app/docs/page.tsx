@@ -47,7 +47,7 @@ export default function DocsPage() {
           </p>
         </header>
 
-        <main className="mx-auto flex max-w-4xl flex-1 flex-col gap-12">
+        <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-12">
           {/* Installation */}
           <section id="installation" className="scroll-mt-20 space-y-6">
             <div className="space-y-2">

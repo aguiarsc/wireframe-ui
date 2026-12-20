@@ -194,7 +194,7 @@ export function SettingsPage() {
             </CardHeader>
             <CardContent>
               <Button variant="destructive" size="sm" aria-label="Delete account">
-                <Text width="sm" className="bg-white/40" />
+                <Text width="sm" className="bg-white/80" />
               </Button>
             </CardContent>
           </Card>

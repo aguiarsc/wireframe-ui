@@ -27,17 +27,17 @@ export function BlockPreview({
   components,
 }: BlockPreviewProps) {
   return (
-    <Card id={name} className={cn('flex scroll-mt-20 flex-col bg-transparent', className)}>
+    <Card id={name} className={cn('flex min-w-0 scroll-mt-20 flex-col bg-transparent', className)}>
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
-          <div className="flex-1 space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="text-2xl">{title}</CardTitle>
             <CardDescription>{description}</CardDescription>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4">
-        <div className="flex min-h-[400px] items-center justify-center overflow-hidden rounded-md border">
+      <CardContent className="flex min-w-0 flex-1 flex-col gap-4">
+        <div className="flex min-h-[400px] w-full min-w-0 items-center justify-center overflow-x-auto rounded-md border">
           {children}
         </div>
         <div className="space-y-4">

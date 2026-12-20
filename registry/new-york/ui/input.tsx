@@ -73,6 +73,9 @@ function Input({
         <input
           type={type}
           data-slot="input"
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="off"
           className={cn(
             'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-hidden transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
             'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
@@ -85,12 +88,11 @@ function Input({
           value={currentValue}
           maxLength={effectiveMaxLength}
           onChange={(e) => {
-            if (e.target.value.length <= effectiveMaxLength) {
-              if (!isControlled) {
-                setUncontrolledValue(e.target.value)
-              }
-              onChange?.(e)
+            const nextValue = e.target.value.slice(0, effectiveMaxLength)
+            if (!isControlled) {
+              setUncontrolledValue(nextValue)
             }
+            onChange?.(e)
           }}
           onFocus={(e) => {
             setIsFocused(true)
@@ -108,7 +110,7 @@ function Input({
           <div className="shrink-0">
             {skeletonIcon || <Bars3Icon className="text-muted-foreground size-4" />}
           </div>
-          {showSkeleton && <span className="wireframe-line h-3.5 w-48" />}
+          {showSkeleton && <span className="wireframe-line h-3.5 w-48 max-w-full" />}
           {showFocusedEmpty && (
             <span className="bg-muted-foreground/50 h-4 w-0.5 animate-pulse motion-reduce:animate-none" />
           )}

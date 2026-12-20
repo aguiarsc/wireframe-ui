@@ -35,7 +35,7 @@ function Card({ className, wireframe = 'none', ...props }: CardProps) {
       <div
         data-slot="card"
         className={cn(
-          'bg-card text-card-foreground flex flex-col rounded-xl border shadow-sm',
+          'bg-card text-card-foreground flex min-w-0 flex-col rounded-xl border shadow-sm',
           wireframeStyles[wireframe],
           className
         )}
@@ -146,7 +146,7 @@ function CardContent({ className, ...props }: CardContentProps) {
   return (
     <div
       data-slot="card-content"
-      className={cn(wireframePadding[wireframe], className)}
+      className={cn('min-w-0', wireframePadding[wireframe], className)}
       {...props}
     />
   )

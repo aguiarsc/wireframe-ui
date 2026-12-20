@@ -610,21 +610,21 @@ export default function ComponentsPage() {
                 },
               ]}
             >
-              <div className="space-y-4">
+              <div className="flex max-w-full flex-col items-center space-y-4">
                 <ButtonGroup>
-                  <Button variant="outline">
+                  <Button size="sm" variant="outline">
                     <Text width="xs" />
                   </Button>
-                  <Button variant="outline">
+                  <Button size="sm" variant="outline">
                     <Text width="xs" />
                   </Button>
-                  <Button variant="outline">
+                  <Button size="sm" variant="outline">
                     <Text width="xs" />
                   </Button>
                 </ButtonGroup>
                 <ButtonGroup>
                   <ButtonGroupTextWireframe width="sm" />
-                  <Button variant="outline">
+                  <Button size="sm" variant="outline">
                     <Text width="xs" />
                   </Button>
                 </ButtonGroup>
@@ -688,33 +688,35 @@ export default function ComponentsPage() {
                 },
               ]}
             >
-              <Carousel className="w-full max-w-xs">
-                <CarouselContent>
-                  <CarouselItem>
-                    <div className="space-y-2">
-                      <Media type="image" className="aspect-video w-full" />
-                      <Text width="lg" emphasis="primary" />
-                      <Text width="full" color="muted" size="sm" />
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem>
-                    <div className="space-y-2">
-                      <Media type="image" className="aspect-video w-full" />
-                      <Text width="md" emphasis="primary" />
-                      <Text width="xl" color="muted" size="sm" />
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem>
-                    <div className="space-y-2">
-                      <Media type="image" className="aspect-video w-full" />
-                      <Text width="xl" emphasis="primary" />
-                      <Text width="lg" color="muted" size="sm" />
-                    </div>
-                  </CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
+              <div className="w-full px-12">
+                <Carousel className="mx-auto w-full max-w-[200px]">
+                  <CarouselContent>
+                    <CarouselItem>
+                      <div className="space-y-2">
+                        <Media type="image" className="aspect-video w-full" />
+                        <Text width="lg" emphasis="primary" />
+                        <Text width="full" color="muted" size="sm" />
+                      </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                      <div className="space-y-2">
+                        <Media type="image" className="aspect-video w-full" />
+                        <Text width="md" emphasis="primary" />
+                        <Text width="xl" color="muted" size="sm" />
+                      </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                      <div className="space-y-2">
+                        <Media type="image" className="aspect-video w-full" />
+                        <Text width="xl" emphasis="primary" />
+                        <Text width="lg" color="muted" size="sm" />
+                      </div>
+                    </CarouselItem>
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
+              </div>
             </ComponentPreview>
 
             <ComponentPreview
@@ -918,18 +920,18 @@ export default function ComponentsPage() {
                 },
               ]}
             >
-              <Empty className="border">
+              <Empty className="w-full border p-4">
                 <EmptyHeader>
                   <EmptyMediaWireframe />
                   <EmptyTitleWireframe width="md" />
                   <EmptyDescriptionWireframe width="lg" />
                 </EmptyHeader>
-                <div className="flex gap-2">
-                  <Button>
-                    <Text width="sm" />
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button size="sm">
+                    <Text width="xs" />
                   </Button>
-                  <Button variant="outline">
-                    <Text width="sm" />
+                  <Button size="sm" variant="outline">
+                    <Text width="xs" />
                   </Button>
                 </div>
               </Empty>
@@ -1187,6 +1189,18 @@ export default function ComponentsPage() {
               name="kbd"
               title="Kbd"
               description="Displays keyboard shortcuts or keys with proper styling."
+              apiProps={[
+                {
+                  name: 'children',
+                  type: 'React.ReactNode',
+                  description: 'Key label or symbol to display inside the badge.',
+                },
+                {
+                  name: 'className',
+                  type: 'string',
+                  description: 'Additional CSS classes for styling.',
+                },
+              ]}
             >
               <div className="flex flex-wrap gap-2">
                 <Kbd>⌘</Kbd>
@@ -1289,10 +1303,10 @@ export default function ComponentsPage() {
                 },
               ]}
             >
-              <div className="grid grid-cols-3 gap-4">
-                <Media type="image" className="h-32 w-full" />
-                <Media type="video" className="h-32 w-full" />
-                <Media type="audio" className="h-32 w-full" />
+              <div className="grid w-full grid-cols-3 gap-3">
+                <Media type="image" aspectRatio="square" className="w-full" />
+                <Media type="video" aspectRatio="square" className="w-full" />
+                <Media type="audio" aspectRatio="square" className="w-full" />
               </div>
             </ComponentPreview>
 
@@ -1339,33 +1353,33 @@ export default function ComponentsPage() {
               ]}
             >
               <Pagination>
-                <PaginationContent>
+                <PaginationContent className="flex-wrap justify-center">
                   <PaginationItem>
-                    <PaginationPrevious href="#">
-                      <Text width="xs" className="hidden sm:block" />
+                    <PaginationPrevious href="#" className="px-2">
+                      <Text className="hidden w-10 sm:block" />
                     </PaginationPrevious>
                   </PaginationItem>
                   <PaginationItem>
-                    <PaginationLink href="#" isActive>
-                      <Text width="xs" />
+                    <PaginationLink href="#" isActive className="size-8">
+                      <Text className="w-3" />
                     </PaginationLink>
                   </PaginationItem>
                   <PaginationItem>
-                    <PaginationLink href="#">
-                      <Text width="xs" />
+                    <PaginationLink href="#" className="size-8">
+                      <Text className="w-3" />
                     </PaginationLink>
                   </PaginationItem>
                   <PaginationItem>
-                    <PaginationLink href="#">
-                      <Text width="xs" />
+                    <PaginationLink href="#" className="size-8">
+                      <Text className="w-3" />
                     </PaginationLink>
                   </PaginationItem>
                   <PaginationItem>
                     <PaginationEllipsis />
                   </PaginationItem>
                   <PaginationItem>
-                    <PaginationNext href="#">
-                      <Text width="xs" className="hidden sm:block" />
+                    <PaginationNext href="#" className="px-2">
+                      <Text className="hidden w-10 sm:block" />
                     </PaginationNext>
                   </PaginationItem>
                 </PaginationContent>

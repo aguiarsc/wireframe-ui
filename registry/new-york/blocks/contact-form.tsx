@@ -23,8 +23,8 @@ import { Bars3Icon, EnvelopeIcon } from '@heroicons/react/24/outline'
 
 export function ContactForm() {
   return (
-    <div className="container mx-auto flex min-h-[700px] items-center justify-center p-4">
-      <Card className="w-full max-w-2xl">
+    <div className="container mx-auto flex min-h-[700px] w-full min-w-0 items-center justify-center p-4">
+      <Card className="w-full max-w-2xl min-w-0">
         <CardHeader>
           <CardTitle>
             <Text width="lg" emphasis="primary" />
@@ -89,7 +89,7 @@ export function ContactForm() {
               </Label>
               <Textarea id="message" variant="wireframe" skeletonLines={5} />
             </div>
-            <div className="flex justify-end gap-2">
+            <div className="flex flex-wrap justify-end gap-2">
               <Button type="button" variant="outline">
                 <Text width="xs" />
               </Button>

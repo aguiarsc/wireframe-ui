@@ -9,7 +9,7 @@ import type {
   ResponsiveProps,
 } from '@/registry/new-york/lib/wireframe-types'
 
-const textVariants = cva('rounded-full inline-block align-middle', {
+const textVariants = cva('rounded-full inline-block align-middle max-w-full', {
   variants: {
     size: {
       xs: 'h-2',

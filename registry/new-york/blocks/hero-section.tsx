@@ -8,8 +8,8 @@ import { CheckIcon, PlayIcon, SparklesIcon } from '@heroicons/react/24/outline'
 
 export function HeroSection() {
   return (
-    <div className="container mx-auto px-4 py-16 lg:py-24">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+    <div className="container mx-auto w-full min-w-0 px-4 py-16 lg:py-24">
+      <div className="grid gap-8 *:min-w-0 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col justify-center space-y-6">
           <Badge className="w-fit">
             <SparklesIcon className="text-muted-foreground size-3" />
