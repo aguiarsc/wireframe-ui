@@ -37,7 +37,7 @@ export function ProfilePage() {
                   <Text width="lg" emphasis="primary" size="lg" />
                   <Text width="md" color="muted" size="sm" />
                 </div>
-                <div className="flex shrink-0 gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm">
                     <ChatBubbleLeftIcon className="text-muted-foreground size-5" />
                     <Text width="xs" />

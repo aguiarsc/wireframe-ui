@@ -70,7 +70,7 @@ function CardHeader({ className, ...props }: CardHeaderProps) {
     <div
       data-slot="card-header"
       className={cn(
-        '@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+        '@container/card-header grid min-w-0 auto-rows-min grid-rows-[auto_auto] items-start *:min-w-0 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
         wireframePadding[wireframe],
         wireframeGap[wireframe],
         className
